@@ -16,7 +16,18 @@ Claude Code는 skill 목록에서 각 skill의 이름과 description을 봅니�
 
 [OpenSpec 포크](https://github.com/kms1212/OpenSpec)와 함께 쓰면, spec-driven schema가 QEF skill을 이름으로 부르도록 지시합니다. 설계 단계에서는 결정의 종류마다 skill을 부르고, 구현 단계에서는 작업 상황마다 skill을 부릅니다.
 
-QEF는 훅을 쓰지 않습니다. 설치하면 skill만 추가됩니다.
+## hook과 agent
+
+QEF는 skill과 함께 hook 셋과 agent 하나를 설치합니다. 다음 표에서 장치마다 언제 걸리고 무엇을 하는지 찾을 수 있습니다.
+
+| 장치 | 걸리는 때 | 하는 일 |
+|---|---|---|
+| compaction 이어받기 | `PreCompact`, `SessionStart`(`compact`) | compaction 요약을 비우게 하고, 압축 뒤에 사용자 메시지와 다른 세션이 보낸 메시지를 transcript에서 원문 그대로 다시 넣습니다. |
+| 기본 agent 막기 | `PreToolUse`(`Agent`) | Claude Code의 기본 agent(`general-purpose`, `Explore`, `Plan`, `claude`)를 막습니다. 일을 직접 가리키는 agent를 고르고, 맞는 것이 없으면 `qef:general`을 쓰게 합니다. |
+| 세션을 시작한 뒤 | `PostToolUse`(`mcp__ccd_session__start_session`) | 새로 시작한 세션의 결과를 이 세션이 이어받지 않으면, 곧바로 떼어 최상위 세션으로 두게 합니다. |
+| `qef:general` | subagent로 부를 때 | 범용 subagent입니다. 일을 시작하기 전에 이 일을 직접 가리키는 다른 agent 정의가 있는지 보고, 있으면 그쪽으로 돌려보냅니다. |
+
+compaction 요약은 원문을 잃고, 요약에 남은 내용을 기록으로 착각하게 합니다. 그래서 요약 대신 원문을 다시 넣습니다.
 
 ## skill 목록
 
