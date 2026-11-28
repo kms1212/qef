@@ -19,13 +19,13 @@ description: 규칙, skill, 에이전트 지시문, 메모리를 쓰거나 고�
   2. 규칙으로 만들 필요가 있는지. 모델이 이미 아는 일반적인 좋은 습관이면 더하지 않는다
   3. 이미 있는 규칙을 어긴 것인지. 그렇다면 규칙을 더하지 않고, 지키지 못한 원인(규칙의 자리, 문구, 구조)을 고친다
   4. 다른 규칙과 맞는지
-- 에이전트의 잘못된 행동은 규칙, 지시, 구조 가운데 무엇인가가 잘못됐다는 신호로 보고 그 원인을 찾아 고친다. 「앞으로 주의한다」는 문장을 더하지 않는다.
+- 에이전트의 잘못된 행동은 규칙, 지시, 구조 가운데 무엇인가가 잘못됐다는 신호로 보고 그 원인을 찾아 고친다. '앞으로 주의한다'는 문장을 더하지 않는다.
 - 판단이 필요한 위반(단어를 어떻게 썼는가 같은)은 hook이나 테스트로 검사하지 않는다. hook, deny, 검사는 결정론적으로 가릴 수 있는 것에만 쓴다.
 
 **확인할 것**
 - [ ] 더한 규칙마다 위 네 가지에 답한 근거가 있다.
 
-근거: Claude Code, "Best practices"(「every line in it takes a little of Claude's attention on every task, whether it's relevant or not」, 「If something has to happen every time, make it a hook, a deny rule, or a managed setting」) (https://code.claude.com/docs/en/best-practices).
+근거: Claude Code, 「Best practices」("every line in it takes a little of Claude's attention on every task, whether it's relevant or not", "If something has to happen every time, make it a hook, a deny rule, or a managed setting") (https://code.claude.com/docs/en/best-practices).
 
 ## 규칙은 수명과 범위에 맞는 자리에 둔다
 
@@ -50,7 +50,7 @@ description: 규칙, skill, 에이전트 지시문, 메모리를 쓰거나 고�
 - [ ] 더하거나 옮긴 규칙마다 표의 어느 자리인지 댈 수 있다.
 - [ ] 같은 사실이 두 파일에 따로 적혀 있지 않다.
 
-근거: Claude Code, "Memory"(「If an entry is a multi-step procedure or only matters for one part of the codebase, move it to a skill」) (https://code.claude.com/docs/en/memory).
+근거: Claude Code, 「Memory」("If an entry is a multi-step procedure or only matters for one part of the codebase, move it to a skill") (https://code.claude.com/docs/en/memory).
 
 ## 사용자의 말과 옮기는 글을 바꿔 쓰지 않는다
 
@@ -72,13 +72,13 @@ description: 규칙, skill, 에이전트 지시문, 메모리를 쓰거나 고�
 **의도.** 강조를 더해도 지키지 않는 규칙은 강조로 고쳐지지 않는다. 강한 표현은 오히려 그 지시를 지나치게 적용하게 한다. 범위와 이유가 없는 규칙은 규칙에 없는 상황에서 판단할 근거가 없다.
 
 **규칙**
-- 굵은 글씨나 「반드시」, 「예외는 없습니다」 같은 강조를 쓰지 않는다. 줄마다 어디에 걸리는지와 왜 그런지를 붙인다.
+- 굵은 글씨나 '반드시', '예외는 없습니다' 같은 강조를 쓰지 않는다. 줄마다 어디에 걸리는지와 왜 그런지를 붙인다.
 - 규칙과 메모리에 버전 번호와 지난 경위를 두지 않는다.
 
 **확인할 것**
 - [ ] 강조 표시가 없고, 줄마다 범위와 이유가 있다.
 
-근거: Anthropic, "Prompting best practices"(「The fix is to soften any aggressive language.」) (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+근거: Anthropic, 「Prompting best practices」("The fix is to soften any aggressive language.") (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ## 결정이 바뀌면 기록을 정리한다
 

@@ -33,7 +33,7 @@ description: 사람이 쓰는 화면의 모양을 정하거나 리뷰하기 전�
 - [ ] 같은 종류의 요소를 나란히 놓고 봤을 때 높이, 여백, 테두리가 같다.
 - [ ] 바꾼 화면에서 로고와 그 위치, 크기가 그대로다.
 
-근거: Laws of UX, "Law of Similarity" (https://lawsofux.com/law-of-similarity/); Laws of UX, "Jakob's Law" (https://lawsofux.com/jakobs-law/).
+근거: Laws of UX, 「Law of Similarity」 (https://lawsofux.com/law-of-similarity/); Laws of UX, 「Jakob's Law」 (https://lawsofux.com/jakobs-law/).
 
 ## 강조는 지금 가장 중요한 하나를 가리킨다
 
@@ -47,7 +47,7 @@ description: 사람이 쓰는 화면의 모양을 정하거나 리뷰하기 전�
 - [ ] 내비게이션의 어느 항목을 고르든 선택된 것으로 보이는 항목이 하나다.
 - [ ] 한 화면에서 강조된 요소가 하나의 뜻(지금 할 일, 지금 위치)을 가리킨다.
 
-근거: Laws of UX, "Von Restorff Effect"(강조끼리 다투지 않게 절제한다) (https://lawsofux.com/von-restorff-effect/).
+근거: Laws of UX, 「Von Restorff Effect」(강조끼리 다투지 않게 절제한다) (https://lawsofux.com/von-restorff-effect/).
 
 ## 정렬과 공간은 구조로 만들고, 내용이 어떻든 깨지지 않는다
 
@@ -63,7 +63,7 @@ description: 사람이 쓰는 화면의 모양을 정하거나 리뷰하기 전�
 - [ ] 표의 헤더와 셀이 같은 선에 맞는다.
 - [ ] 가장 긴 실제 값, 좁은 너비, 200% 확대에서 넘치거나 잘리는 곳이 없다.
 
-근거: W3C, "Understanding SC 1.4.4 Resize Text" (https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html); W3C, "Understanding SC 1.4.10 Reflow" (https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
+근거: W3C, 「Understanding SC 1.4.4 Resize Text」 (https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html); W3C, 「Understanding SC 1.4.10 Reflow」 (https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
 
 ## 모든 상태를 설계한다
 
@@ -77,7 +77,7 @@ description: 사람이 쓰는 화면의 모양을 정하거나 리뷰하기 전�
 - [ ] 컴포넌트와 상태 목록에 위 상태가 모두 있다.
 - [ ] 검색, 새로고침, 데이터 갱신 때 이미 보이던 화면이 통째로 사라지지 않는다.
 
-근거: NN/g, "Skeleton Screens 101"(내용이 들어갈 자리의 구조를 따른 로딩 표시) (https://www.nngroup.com/articles/skeleton-screens/).
+근거: NN/g, 「Skeleton Screens 101」(내용이 들어갈 자리의 구조를 따른 로딩 표시) (https://www.nngroup.com/articles/skeleton-screens/).
 
 ## 확인
 

@@ -37,7 +37,7 @@ description: 코드를 읽거나 쓰기 전에 호출한다.
 - [ ] 바꾼 줄마다 요청이나 그 원인에 닿는 근거를 댈 수 있다.
 - [ ] 허가 없이 더한 기능, 설정, 파일, error handling이 없다.
 
-근거: Martin Fowler, "Yagni"(앞으로 필요할 것이라 짐작하는 기능은 지금 만들지 않는다) (https://martinfowler.com/bliki/Yagni.html).
+근거: Martin Fowler, 「Yagni」(앞으로 필요할 것이라 짐작하는 기능은 지금 만들지 않는다) (https://martinfowler.com/bliki/Yagni.html).
 
 ## 강하게 잡을지는 틀렸을 때 어떻게 되는지로 정한다
 
@@ -65,14 +65,14 @@ description: 코드를 읽거나 쓰기 전에 호출한다.
 - [ ] 저장과 API에 남는 값은 경계 한 곳에서 정확한 타입으로 바뀐다.
 - [ ] 같은 검증이 내부에서 되풀이되지 않는다.
 
-사례는 `qef:layout`의 [references/examples.md](../layout/references/examples.md)의 「위치마다 다른 엄격함」에도 있다. 근거: Alexis King, "Parse, don't validate"(경계에서 한 번 파싱하면 다시 검사할 필요가 없다) (https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/).
+사례는 `qef:layout`의 [references/examples.md](../layout/references/examples.md)의 「위치마다 다른 엄격함」에도 있다. 근거: Alexis King, 「Parse, don't validate」(경계에서 한 번 파싱하면 다시 검사할 필요가 없다) (https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/).
 
 ## 쓰기 전에 이미 있는 것을 찾는다
 
 **의도.** 이미 있는 것을 다시 만들면 같은 일을 하는 코드가 두 벌이 되어 서로 어긋나고, 나중에 합치려면 다시 고쳐야 한다. 찾았다는 근거가 남지 않으면 정말 없었는지, 찾지 않았는지 알 수 없다.
 
 **규칙**
-- 쓰기 전에 아래 순서로 찾는다. 찾은 것마다 `경로:줄`이나 URL과, 찾는 데 쓴 명령을 남긴다. 「없다」고 판단할 때도 찾은 명령을 남긴다.
+- 쓰기 전에 아래 순서로 찾는다. 찾은 것마다 `경로:줄`이나 URL과, 찾는 데 쓴 명령을 남긴다. '없다'고 판단할 때도 찾은 명령을 남긴다.
   1. 이 저장소에서 같은 개념, 같은 일을 하는 코드(언어 서버의 심볼 검색, grep)
   2. 프로젝트의 공유 패키지와 이미 도입한 의존성
   3. 표준 라이브러리와 그 스택의 공식 문서
@@ -101,7 +101,7 @@ description: 코드를 읽거나 쓰기 전에 호출한다.
 - [ ] 바꾼 범위에서 같은 상수·검증·타입이 두 곳에 정의되어 있지 않다.
 - [ ] 공용으로 뺀 코드에 쓰는 쪽마다 다른 분기가 붙어 있지 않다.
 
-근거: Sandi Metz, "The Wrong Abstraction"(중복은 잘못된 추상화보다 훨씬 싸다) (https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction).
+근거: Sandi Metz, 「The Wrong Abstraction」(중복은 잘못된 추상화보다 훨씬 싸다) (https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction).
 
 ## 판단은 끝까지 읽은 것과 도구가 센 것으로 한다
 
@@ -159,7 +159,7 @@ description: 코드를 읽거나 쓰기 전에 호출한다.
 - [ ] 바꾼 코드를 OWASP Top 10의 범주마다 대 봤고, 해당하는 결함이 없다.
 - [ ] 외부 입력이 닿는 명령·질의·화면·경로마다 그 형식의 안전한 방법으로 넘어간다.
 
-근거: OWASP, "OWASP Top 10:2025" (https://top10.owasp.org/2025/).
+근거: OWASP, 「OWASP Top 10:2025」 (https://top10.owasp.org/2025/).
 
 ## OpenSpec이 있는 저장소의 변경은 change 안에서 한다
 

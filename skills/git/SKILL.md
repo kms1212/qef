@@ -24,7 +24,7 @@ description: 커밋, 스테이징, branch·worktree 만들기와 정리, merge·
 - [ ] 커밋마다 논리적 변경 하나이고, 관계없는 수정은 따로 있다.
 - [ ] 끝낸 단계마다 커밋이 있다.
 
-근거: git, "gitworkflows"(「you should try to split your changes into small logical steps, and commit each of them」) (https://git-scm.com/docs/gitworkflows). Linux kernel, "Submitting patches"(「Separate each logical change into a separate patch.」) (https://docs.kernel.org/process/submitting-patches.html). Google, "Small CLs"(「It's usually best to do refactorings in a separate CL from feature changes or bug fixes.」) (https://google.github.io/eng-practices/review/developer/small-cls.html).
+근거: git, 「gitworkflows」("you should try to split your changes into small logical steps, and commit each of them") (https://git-scm.com/docs/gitworkflows). Linux kernel, 「Submitting patches」("Separate each logical change into a separate patch.") (https://docs.kernel.org/process/submitting-patches.html). Google, 「Small CLs」("It's usually best to do refactorings in a separate CL from feature changes or bug fixes.") (https://google.github.io/eng-practices/review/developer/small-cls.html).
 
 ## 스테이징은 파일 이름으로 하고, 하던 변경은 작업 트리에 둔다
 
@@ -87,7 +87,7 @@ description: 커밋, 스테이징, branch·worktree 만들기와 정리, merge·
 **확인할 것**
 - [ ] 새로 만든 worktree가 harness의 도구로 만든 것이거나, 도구가 없었던 이유가 있다.
 
-근거: obra/superpowers, "using-git-worktrees"(「Detect existing isolation first. Then use native tools. Then fall back to git.」) (https://github.com/obra/superpowers/blob/main/skills/using-git-worktrees/SKILL.md).
+근거: obra/superpowers, 「using-git-worktrees」("Detect existing isolation first. Then use native tools. Then fall back to git.") (https://github.com/obra/superpowers/blob/main/skills/using-git-worktrees/SKILL.md).
 
 ## 합치고 올린 결과를 확인한다
 
@@ -106,4 +106,4 @@ description: 커밋, 스테이징, branch·worktree 만들기와 정리, merge·
 - [ ] push하기 전에 CI가 돌릴 검사를 로컬에서 돌렸고, CI 설정을 바꿨으면 그 job을 같은 환경에서 돌렸다.
 - [ ] 합친 결과에서 검사를 돌렸고, push한 뒤 CI 결과를 읽었다.
 
-근거: obra/superpowers, "finishing-a-development-branch"(「Confirm before merging: merging into the wrong base is expensive to undo.」) (https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md).
+근거: obra/superpowers, 「finishing-a-development-branch」("Confirm before merging: merging into the wrong base is expensive to undo.") (https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md).

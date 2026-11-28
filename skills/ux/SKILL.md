@@ -12,7 +12,7 @@ description: 사람이 쓰는 화면의 업무 흐름, 표시할 것, 순서, �
 ## 판단의 근거
 
 - 사용성은 정해진 사용자가 정해진 맥락에서 정해진 목표를 이루는 정도다. 에이전트는 글로 된 기준에 대조할 수 있는 판단만 정한다. 기준이 사용자의 머릿속에만 있는 판단(이 업무에서 이 순서가 편한가, 이 정보가 첫 화면에 필요한가, 문구가 자연스러운가)은 정하지 않고, 사용자가 직접 확인할 항목으로 모아 끝낼 때 보여 준다.
-- 화면을 띄워 써 보고 괜찮다고 말하는 것은 근거가 아니다. 「좋아 보이는가」를 묻지 않고, 무엇에 대조했는지를 적는다.
+- 화면을 띄워 써 보고 괜찮다고 말하는 것은 근거가 아니다. '좋아 보이는가'를 묻지 않고, 무엇에 대조했는지를 적는다.
 - 기준은 이 차례로 찾는다: 사용자의 말과 요구사항, 이 스킬, 프로젝트의 규칙 문서와 열린 이슈, Carbon Design System(표, 목록, 폼 같은 업무 화면), GOV.UK Design System(흐름, 이동, 오류, 문구), Nielsen Norman Group. 쓴 근거를 설계 문서(OpenSpec 변경이면 `design.md`의 Decisions)에 적는다. 이 차례로도 정해지지 않으면 묻는다.
 - `references/`는 관례를 모은 점검 목록이다. 이 스킬과 충돌하면 이 스킬을 따른다. 형식을 안내하는 placeholder(`wondelai-nielsen-heuristics.md` 220행, `owl-form-design.md` 17행)가 그런 예다.
 - 요구사항의 범위어(맨 앞, 모두, 만)는 관례와 충돌하지 않게 읽는다. 관례로도 달라지면 묻는다.
@@ -46,14 +46,14 @@ description: 사람이 쓰는 화면의 업무 흐름, 표시할 것, 순서, �
 - [ ] 고른 종류에 쓰이지 않는 칸이 보이지 않는다.
 - [ ] 하위 화면에서 뒤로 가면 그 상위 화면으로 돌아간다.
 
-근거: NN/g, "F-Shaped Pattern For Reading Web Content" (https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/); Laws of UX, "Serial Position Effect" (https://lawsofux.com/serial-position-effect/); GOV.UK Service Manual, "Structuring forms"(관련 있는 질문만 보이는 branching) (https://www.gov.uk/service-manual/design/form-structure).
+근거: NN/g, 「F-Shaped Pattern For Reading Web Content」 (https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/); Laws of UX, 「Serial Position Effect」 (https://lawsofux.com/serial-position-effect/); GOV.UK Service Manual, 「Structuring forms」(관련 있는 질문만 보이는 branching) (https://www.gov.uk/service-manual/design/form-structure).
 
 ## 보이는 것은 모두 사용자가 무엇을 하거나 정하는 데 쓰인다
 
-**의도.** 쓰이지 않는 요소는 찾는 시간과 판단할 거리만 늘린다. 「데이터가 있으니 보인다」로 쌓인 화면은 사용자가 필요한 것을 찾지 못하게 만든다.
+**의도.** 쓰이지 않는 요소는 찾는 시간과 판단할 거리만 늘린다. '데이터가 있으니 보인다'로 쌓인 화면은 사용자가 필요한 것을 찾지 못하게 만든다.
 
 **규칙**
-- 화면, 메뉴 항목, 표의 열, 폼 필드, 버튼, 안내 문구, API 응답 속성마다 「이것을 보고 사용자가 무엇을 하거나 정하나」에 답한다. 「데이터가 있다」, 「요구사항에 그 개념이 있다」, 「API가 준다」는 답이 아니다.
+- 화면, 메뉴 항목, 표의 열, 폼 필드, 버튼, 안내 문구, API 응답 속성마다 '이것을 보고 사용자가 무엇을 하거나 정하나'에 답한다. '데이터가 있다', '요구사항에 그 개념이 있다', 'API가 준다'는 답이 아니다.
 - 내부 메커니즘(중간 테이블, 키, 동기화 상태)의 존재와 상태는 사용자가 그것으로 무엇을 하거나 정할 때만 보인다. 그렇지 않으면 화면에도 API에도 내지 않는다. API는 화면이 쓰는 속성만 반환한다.
 - 레코드를 열면 가장 필요한 것이 추가 조작 없이 보인다. 그 레코드의 기본 정보에 속하는 것과 1:1 관계인 것은 따로 탭을 두지 않고 기본 정보에 묶는다. 다른 탭이 다루는 것을 요약해 보이는 섹션은 그 탭으로 가는 길을 둔다.
 - 다른 화면에서 이미 다 보이는 것을 따로 목록 화면이나 탭으로 만들지 않는다.
@@ -61,11 +61,11 @@ description: 사람이 쓰는 화면의 업무 흐름, 표시할 것, 순서, �
 - 로그인 직후 화면은 그 계정이 할 일을 표시한다. 권한이 없다는 표시만 있는 첫 화면을 두지 않는다.
 
 **확인할 것**
-- [ ] 새로 생긴 화면 요소와 API 응답 속성마다 「무엇을 하거나 정하나」의 답이 적혀 있다.
+- [ ] 새로 생긴 화면 요소와 API 응답 속성마다 '무엇을 하거나 정하나'의 답이 적혀 있다.
 - [ ] 저장 구조(중간 테이블, 내부 키)가 그대로 화면이나 메뉴가 된 곳이 없다.
 - [ ] 1:1 관계나 기본 정보에 속하는 것이 별도 탭에 있지 않다.
 
-근거: NN/g, "Progressive Disclosure" (https://www.nngroup.com/articles/progressive-disclosure/).
+근거: NN/g, 「Progressive Disclosure」 (https://www.nngroup.com/articles/progressive-disclosure/).
 
 ## 사용자가 해석하고 기억할 일은 화면이 맡는다
 
@@ -74,7 +74,7 @@ description: 사람이 쓰는 화면의 업무 흐름, 표시할 것, 순서, �
 **규칙**
 - 형식이 정해진 값은 입력하는 동안 형식을 맞춰 준다(input mask). 형식을 텍스트로 안내하지 않는다. 사람의 입력은 넓게 받고 화면에서 정제해 형식에 맞추며, API와 저장은 엄격하게 받는다.
 - 정해진 값 가운데 고르는 필드는 자유 입력으로 받지 않는다. 서버가 매기는 값에는 입력 필드를 두지 않는다.
-- 칸을 비워 두면 특정 값으로 제출되는 필드(예: 날짜를 비우면 「미정」으로 저장되는 업무)는, 비어 있을 때 placeholder로 그 값을 보인다. 그 글자를 칸마다 써 넣게 하지 않는다. 빈 값이 그런 뜻을 갖지 않는 필드(필수 값, 정해지지 않은 상태가 없는 업무)에는 두지 않는다. 빈 값의 뜻을 몇 가지로 나눌지(예: 「모름」과 「미정」)는 비즈니스 규칙이 정한다.
+- 칸을 비워 두면 특정 값으로 제출되는 필드(예: 날짜를 비우면 '미정'으로 저장되는 업무)는, 비어 있을 때 placeholder로 그 값을 보인다. 그 글자를 칸마다 써 넣게 하지 않는다. 빈 값이 그런 뜻을 갖지 않는 필드(필수 값, 정해지지 않은 상태가 없는 업무)에는 두지 않는다. 빈 값의 뜻을 몇 가지로 나눌지(예: '모름'과 '미정')는 비즈니스 규칙이 정한다.
 - 목록마다 그 특성에 맞는 기본 순서를 정하고, 같은 값이면 순서를 정하는 마지막 기준(아이디 등)을 둔다.
 - 검증 규칙은 서버의 것을 기준으로 하고, 화면은 그것을 가져다 쓴다. 검증 오류는 해당 입력 필드 옆에 표시하고, 화면 위쪽에 그 오류들로 가는 요약을 둔다.
 - 오류 타입(코드)은 서버가, 오류 메시지는 화면이 정한다. 내부 문자열, 코드, 예외 메시지를 화면에 내지 않는다. 실패는 삼키지 않고, 원인(권한 없음, 대상 없음, 연결 실패)에 따라 다르게 표시한다.
@@ -85,7 +85,7 @@ description: 사람이 쓰는 화면의 업무 흐름, 표시할 것, 순서, �
 - [ ] 서버가 매기는 값(번호, 상태)을 사람이 입력할 수 있는 칸이 없다.
 - [ ] 화면에 내부 문자열, 코드, enum 원문이 보이는 곳이 없다.
 
-근거: GOV.UK Design System, "Text input" (https://design-system.service.gov.uk/components/text-input/); NN/g, "Placeholders in Form Fields Are Harmful"(placeholder로 label을 대신하지 않는다) (https://www.nngroup.com/articles/form-design-placeholders/).
+근거: GOV.UK Design System, 「Text input」 (https://design-system.service.gov.uk/components/text-input/); NN/g, 「Placeholders in Form Fields Are Harmful」(placeholder로 label을 대신하지 않는다) (https://www.nngroup.com/articles/form-design-placeholders/).
 
 ## 한 개념은 한 이름으로, 이름은 하는 일을 가리킨다
 
@@ -94,7 +94,7 @@ description: 사람이 쓰는 화면의 업무 흐름, 표시할 것, 순서, �
 **규칙**
 - 화면 이름과 버튼 이름은 그 화면에서, 그 버튼으로 하는 일을 가리킨다.
 - 용어는 그 개념을 정의한 쪽의 공식 이름을 쓴다. 지어낸 용어와 기술 용어의 번역어를 쓰지 않는다. 검색, 생성, 수정, 삭제, 제외 같은 한자어 표준 용어를 우리말 풀이로 바꾸지 않는다. 한 개념은 한 용어로 부른다.
-- 검색 필드는 「검색」으로 둔다. 무엇을 찾는지 필드 이름을 나열하지 않는다.
+- 검색 필드는 '검색'으로 둔다. 무엇을 찾는지 필드 이름을 나열하지 않는다.
 - 출처, 경위, 동작을 설명하는 주석식 문장과 em dash를 화면에 넣지 않는다.
 - 화면 문구는 `design:ux-copy`와 `korean-humanizer`로 쓰고 리뷰한다.
 

@@ -1,4 +1,4 @@
-> 고친 파일. 원본: https://github.com/pbakaus/impeccable/blob/924bbd194d02e5e15a227e75b5901fb0d7a4ecad/.claude/skills/impeccable/reference/distill.md. 고친 곳: 24행의 특정 도구 이름(AskUserQuestion)을 「사용자에게 묻는다」로 바꾸고, 111행에서 `/impeccable polish`로 넘기라는 말을 뺐다. 라이선스: Apache-2.0, [licenses/impeccable-LICENSE](licenses/impeccable-LICENSE), Copyright 2025 Paul Bakaus.
+> 고친 파일. 원본: https://github.com/pbakaus/impeccable/blob/924bbd194d02e5e15a227e75b5901fb0d7a4ecad/.claude/skills/impeccable/reference/distill.md. 고친 곳: 24행의 특정 도구 이름(AskUserQuestion)을 '사용자에게 묻는다'로 바꾸고, 111행에서 `/impeccable polish`로 넘기라는 말을 뺐다. 라이선스: Apache-2.0, [licenses/impeccable-LICENSE](licenses/impeccable-LICENSE), Copyright 2025 Paul Bakaus.
 
 Strip a design to its essence. Remove anything that doesn't earn its place: redundant elements, repeated information, decorative noise, cosmetic complexity.
 

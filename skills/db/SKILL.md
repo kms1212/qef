@@ -11,12 +11,12 @@ description: 테이블·컬럼·관계·인덱스를 정하거나 바꾸기 전�
 
 ## 업무 관계와 기록용 참조를 가른다
 
-**의도.** 「누가 만들었나」, 「누가 했나」 같은 기록을 업무 관계와 같은 모양으로 섞으면, 참조받는 쪽(사용자 같은)에 기록용 back-relation이 쌓여 업무 관계가 묻힌다. 기록이 업무 데이터의 삭제 규칙에 묶여, 사람을 지우면 기록이 막히거나 함께 지워진다.
+**의도.** '누가 만들었나', '누가 했나' 같은 기록을 업무 관계와 같은 모양으로 섞으면, 참조받는 쪽(사용자 같은)에 기록용 back-relation이 쌓여 업무 관계가 묻힌다. 기록이 업무 데이터의 삭제 규칙에 묶여, 사람을 지우면 기록이 막히거나 함께 지워진다.
 
 **규칙**
 - 참조 컬럼마다 업무 관계인지 기록용 참조인지 먼저 정한다. 업무 관계는 요구사항이 정한 관계다(담당자, 소속, 상위 조직). 기록용 참조는 만든 사람, 마지막으로 바꾼 사람, 행위자, 요청 ID처럼 일이 일어난 사실을 남기는 참조다.
-- 기록용 참조를 FK로 둘지 plain ID로 둘지는 「참조 대상이 지워지거나 바뀌어도 이 기록이 남아야 하는가」로 정한다. 남아야 하면 FK의 삭제 규칙이 기록을 막거나 함께 지우지 않게 둔다.
-- 정한 방식은 한 프로젝트 안의 모든 기록용 참조에 같게 쓴다. 감사 기록은 plain ID이고 다른 테이블의 「만든 사람」은 FK인 식으로 갈리지 않게 한다.
+- 기록용 참조를 FK로 둘지 plain ID로 둘지는 '참조 대상이 지워지거나 바뀌어도 이 기록이 남아야 하는가'로 정한다. 남아야 하면 FK의 삭제 규칙이 기록을 막거나 함께 지우지 않게 둔다.
+- 정한 방식은 한 프로젝트 안의 모든 기록용 참조에 같게 쓴다. 감사 기록은 plain ID이고 다른 테이블의 '만든 사람'은 FK인 식으로 갈리지 않게 한다.
 
 **확인할 것**
 - [ ] 모델마다 기록용 참조가 업무 관계와 다른 묶음에 있다.
@@ -34,7 +34,7 @@ description: 테이블·컬럼·관계·인덱스를 정하거나 바꾸기 전�
 **확인할 것**
 - [ ] back-relation 이름만 보고 그 관계가 무엇인지(가진 것, 맡은 것, 만든 것) 말할 수 있다.
 
-근거: Prisma, "Relations"(같은 두 모델 사이의 관계가 여럿이면 `@relation` 이름으로 가른다. 예: `writtenPosts`, `pinnedPost`) (https://www.prisma.io/docs/orm/prisma-schema/data-model/relations).
+근거: Prisma, 「Relations」(같은 두 모델 사이의 관계가 여럿이면 `@relation` 이름으로 가른다. 예: `writtenPosts`, `pinnedPost`) (https://www.prisma.io/docs/orm/prisma-schema/data-model/relations).
 
 ## schema는 개념별로 묶고, 모델 안은 같은 순서로 나눠 쓴다
 
@@ -56,7 +56,7 @@ description: 테이블·컬럼·관계·인덱스를 정하거나 바꾸기 전�
 - [ ] 모델마다 묶음 순서가 같고, 묶음 사이가 빈 줄로 나뉜다.
 - [ ] 업무 값, 업무 관계, 기록용 참조가 다른 묶음에 섞여 있지 않다.
 
-근거: Prisma, "Schema location"(「Organize your files by domain: group related models into the same file.」) (https://www.prisma.io/docs/orm/prisma-schema/overview/location).
+근거: Prisma, 「Schema location」("Organize your files by domain: group related models into the same file.") (https://www.prisma.io/docs/orm/prisma-schema/overview/location).
 
 ## 조회 방식은 DB에서 읽는 단계부터 정한다
 
@@ -69,7 +69,7 @@ description: 테이블·컬럼·관계·인덱스를 정하거나 바꾸기 전�
 **확인할 것**
 - [ ] 목록마다 조회 방식이 DB 쿼리에서 정해지고, 정렬 기준에 고유한 컬럼이 들어 있다.
 
-근거: Markus Winand, Use The Index, Luke, "No Offset"(OFFSET은 앞 행을 모두 읽어야 한다), "Paging Through Results"(「Paging requires a deterministic sort order.」) (https://use-the-index-luke.com/no-offset, https://use-the-index-luke.com/sql/partial-results/fetch-next-page).
+근거: Markus Winand, Use The Index, Luke, 「No Offset」(OFFSET은 앞 행을 모두 읽어야 한다), 「Paging Through Results」("Paging requires a deterministic sort order.") (https://use-the-index-luke.com/no-offset, https://use-the-index-luke.com/sql/partial-results/fetch-next-page).
 
 ## 관계는 ORM에 먼저 선언한다
 

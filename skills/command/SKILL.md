@@ -22,7 +22,7 @@ description: 빌드, 테스트, CI 대기, 서버처럼 오래 걸리는 명령�
 - [ ] 명령마다 로그 파일이 있고, 그 종료 코드가 돌리려는 명령의 것이다.
 - [ ] 끝나지 않을 수 있는 명령에 시간 제한이나 지켜보는 장치가 있다.
 
-근거: GNU Bash 매뉴얼, "Pipelines"(「The return status of a pipeline is the exit status of the last command, unless the pipefail option is enabled.」) (https://www.gnu.org/software/bash/manual/html_node/Pipelines.html). zsh도 `set -o pipefail`로 같게 동작한다.
+근거: GNU Bash 매뉴얼, 「Pipelines」("The return status of a pipeline is the exit status of the last command, unless the pipefail option is enabled.") (https://www.gnu.org/software/bash/manual/html_node/Pipelines.html). zsh도 `set -o pipefail`로 같게 동작한다.
 
 ## 끝나면 결과를 읽고, 실패면 원인을 찾는다
 

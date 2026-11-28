@@ -6,7 +6,7 @@ Sail은 패키지 안에 문서가 실려 있지 않다. 아래는 Sail 0.20.2(o
 
 - Sail은 명령줄에 준 파일을 한 파일로 이어 붙인 것처럼 읽는다(매뉴얼 `usage.adoc`).
 - `.sail_project`를 넘기면 파일을 명령줄에 늘어놓지 않아도 된다. 실제로 읽히는 파일은 `sail --list-files <프로젝트 파일>`, 모듈 변수는 `--variable`로 준다(`modules.adoc`, `sail --help`).
-- 백엔드는 따로 설치되는 opam 패키지다(`sail_c_backend`, `sail_smt_backend`, `sail_doc_backend` 등). 설치된 백엔드는 `sail --help`의 「invoke the Sail … target」 줄로 본다.
+- 백엔드는 따로 설치되는 opam 패키지다(`sail_c_backend`, `sail_smt_backend`, `sail_doc_backend` 등). 설치된 백엔드는 `sail --help`의 "invoke the Sail … target" 줄로 본다.
 - 타입 검사기는 z3 결과를 기본으로 현재 디렉터리의 `sail_smt_cache`에 캐시한다(`--memo-z3`가 기본값, 경로는 `--memo-z3-path`).
 - C 백엔드는 `-O` 없이는 생성된 코드가 느리다(`usage.adoc`).
 
@@ -21,8 +21,8 @@ Sail은 패키지 안에 문서가 실려 있지 않다. 아래는 Sail 0.20.2(o
 
 2026-11-26에 0.20.2에서 작은 예제로 직접 돌려 확인했다.
 
-- `bool`을 돌려주는 함수에 `$property`를 붙이고 `sail --smt --smt-auto`로 돌리면, 성립할 때 「Solver could not find counterexample」로 끝나고 종료 코드는 0이다. 성립하지 않으면 「Property check failure」로 끝나고 종료 코드는 1이다.
-- `$property` 대신 `$counterexample`을 붙이면, 반례를 찾았을 때 그 값으로 함수를 다시 실행해 보인다(「Replaying counterexample」). 종료 코드는 같다.
+- `bool`을 돌려주는 함수에 `$property`를 붙이고 `sail --smt --smt-auto`로 돌리면, 성립할 때 "Solver could not find counterexample"로 끝나고 종료 코드는 0이다. 성립하지 않으면 "Property check failure"로 끝나고 종료 코드는 1이다.
+- `$property` 대신 `$counterexample`을 붙이면, 반례를 찾았을 때 그 값으로 함수를 다시 실행해 보인다("Replaying counterexample"). 종료 코드는 같다.
 - 검사할 때 `-o`로 준 이름으로 `.smt2` 파일이 생긴다.
 
 ## 포맷

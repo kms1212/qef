@@ -28,7 +28,7 @@ description: 독자가 읽는 문서를 쓰거나 고치거나 리뷰하기 전�
 **확인할 것**
 - [ ] 명세와 reference 문서에서 문장마다 넷 중 어느 것인지 대조했고, 넷이 아닌 문장은 지웠다.
 
-근거: Diátaxis, "Reference"(「Describe and only describe」) (https://diataxis.fr/reference/).
+근거: Diátaxis, 「Reference」("Describe and only describe") (https://diataxis.fr/reference/).
 
 ## 규칙을 먼저 쓰고 예시는 그 뒤에 둔다
 
@@ -62,15 +62,15 @@ description: 독자가 읽는 문서를 쓰거나 고치거나 리뷰하기 전�
 - 다이어그램은 글로 나타내기 어려운 것을 보일 때만 둔다. 그 다이어그램이 보이는 읽기나 동작이 실제로 일어나지 않으면 두지 않는다. 불필요하다고 한 다이어그램은 이름이나 표시만 바꾸지 않고 지운다.
 - 조건과 예외로 이어진 문장을 불릿으로 쪼개지 않는다. 항목이 하나뿐이면 리스트로 두지 않는다. 열이 하나뿐인 표는 리스트로 바꾼다.
 - 같은 값을 여러 요소에 되풀이하지 않는다. 생성되는 표·다이어그램에 있는 값은 산문에 다시 적지 않는다. 다이어그램과 같은 내용을 산문에 쓰는 것은 값을 되풀이하는 것이 아니라, 다이어그램이 보이는 구조를 글로 말하는 것이다.
-- 표, 다이어그램, 리스트는 본문에서 그 목적을 말하는 완전한 문장으로 소개한다. 요소의 항목이 앞 문장을 완성하게 쓰지 않는다. 위치(「위 그림」)가 아니라 참조로 가리킨다.
+- 표, 다이어그램, 리스트는 본문에서 그 목적을 말하는 완전한 문장으로 소개한다. 요소의 항목이 앞 문장을 완성하게 쓰지 않는다. 위치('위 그림')가 아니라 참조로 가리킨다.
 - 요소를 바꿀 때(표를 산문으로, 산문을 리스트로) 내용을 빼지 않는다. 바꾸기 전과 값, 조건, 이름을 대조한다.
 
 **확인할 것**
 - [ ] 표마다 독자가 찾아보는 값이 무엇인지 말할 수 있다.
 - [ ] 다이어그램마다 그것이 보이는 것이 실제 규칙이나 동작이다.
-- [ ] 불릿 리스트의 항목 사이에 「그래서」, 「단」, 「그 경우」 같은 관계가 숨어 있지 않다.
+- [ ] 불릿 리스트의 항목 사이에 '그래서', '단', '그 경우' 같은 관계가 숨어 있지 않다.
 
-근거: Google developer documentation style guide, "Tables" (https://developers.google.com/style/tables), "Images" (https://developers.google.com/style/images), "Lists" (https://developers.google.com/style/lists); Microsoft Writing Style Guide, "Tables" (https://learn.microsoft.com/en-us/style-guide/scannable-content/tables), "Lists" (https://learn.microsoft.com/en-us/style-guide/scannable-content/lists).
+근거: Google developer documentation style guide, 「Tables」 (https://developers.google.com/style/tables), 「Images」 (https://developers.google.com/style/images), 「Lists」 (https://developers.google.com/style/lists); Microsoft Writing Style Guide, 「Tables」 (https://learn.microsoft.com/en-us/style-guide/scannable-content/tables), 「Lists」 (https://learn.microsoft.com/en-us/style-guide/scannable-content/lists).
 
 ## 표는 칸 하나가 혼자 읽히게 만든다
 
@@ -80,7 +80,7 @@ description: 독자가 읽는 문서를 쓰거나 고치거나 리뷰하기 전�
 - 첫 열에는 그 행을 가리키는 것(이름, 값)을 둔다.
 - 행은 논리적 순서(비트 위치, 인코딩 값, 문서의 다른 곳과 같은 순서)로 놓는다. 그런 순서가 없으면 이름순으로 놓는다.
 - 열 머리글은 짧고 정확하게 쓴다. 단위는 칸이 아니라 머리글에 둔다.
-- 칸을 병합하지 않는다. 같은 값은 칸마다 되풀이해 쓴다. 「〃」 같은 반복 표시나 「위와 같음」을 뜻하는 빈 칸을 쓰지 않는다. 되풀이가 너무 많으면 그 값으로 표를 나누거나 묶음 행을 둘 신호로 본다.
+- 칸을 병합하지 않는다. 같은 값은 칸마다 되풀이해 쓴다. '〃' 같은 반복 표시나 '위와 같음'을 뜻하는 빈 칸을 쓰지 않는다. 되풀이가 너무 많으면 그 값으로 표를 나누거나 묶음 행을 둘 신호로 본다.
 - 값이 없는 칸은 빈 칸으로 두지 않고 그 상태(없음, 해당 없음)를 쓴다.
 - 같은 열의 칸은 같은 꼴로, 짧게 쓴다. 긴 설명이 필요한 칸은 표 밖의 산문으로 옮긴다.
 - 표의 열끼리, 표끼리 같은 내용을 되풀이하지 않는다.
@@ -94,7 +94,7 @@ description: 독자가 읽는 문서를 쓰거나 고치거나 리뷰하기 전�
 - [ ] 병합한 칸, 반복 표시, 뜻이 정해지지 않은 빈 칸이 없다.
 - [ ] 두 열이나 두 표가 같은 내용을 되풀이하지 않는다.
 
-근거: Google developer documentation style guide, "Tables" (https://developers.google.com/style/tables); Microsoft Writing Style Guide, "Tables" (https://learn.microsoft.com/en-us/style-guide/scannable-content/tables); Simon Fear, booktabs 매뉴얼 「The layout of formal tables」(`texdoc booktabs`); W3C WAI, "Tables Tutorial"(「Screen readers speak one cell at a time and reference the associated header cells」) (https://www.w3.org/WAI/tutorials/tables/).
+근거: Google developer documentation style guide, 「Tables」 (https://developers.google.com/style/tables); Microsoft Writing Style Guide, 「Tables」 (https://learn.microsoft.com/en-us/style-guide/scannable-content/tables); Simon Fear, booktabs 매뉴얼 「The layout of formal tables」(`texdoc booktabs`); W3C WAI, 「Tables Tutorial」("Screen readers speak one cell at a time and reference the associated header cells") (https://www.w3.org/WAI/tutorials/tables/).
 
 ## 다이어그램은 본문과 같은 이름과 같은 표기로 그린다
 
@@ -115,7 +115,7 @@ description: 독자가 읽는 문서를 쓰거나 고치거나 리뷰하기 전�
 - [ ] 같은 종류의 다이어그램이 같은 방향과 같은 모양으로 그려졌다.
 - [ ] 다이어그램의 값이 원본에서 생성되었거나, 원본과 대조했다.
 
-근거: C4 model, "Notation"(제목, 범례, 일관된 표기, 선마다 한 방향의 이름 붙은 관계) (https://c4model.com/diagrams/notation); Google developer documentation style guide, "Images" (https://developers.google.com/style/images); W3C, WCAG 2.2 "Understanding SC 1.4.1 Use of Color" (https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).
+근거: C4 model, 「Notation」(제목, 범례, 일관된 표기, 선마다 한 방향의 이름 붙은 관계) (https://c4model.com/diagrams/notation); Google developer documentation style guide, 「Images」 (https://developers.google.com/style/images); W3C, WCAG 2.2 「Understanding SC 1.4.1 Use of Color」 (https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).
 
 ## 독자가 찾을 수 있는 이름만 쓴다
 
@@ -132,7 +132,7 @@ description: 독자가 읽는 문서를 쓰거나 고치거나 리뷰하기 전�
 - [ ] 문서에 나오는 이름마다 독자가 문서 안이나 공식 출처에서 찾을 수 있다.
 - [ ] 같은 개념이 문서 안에서 다른 용어로 불리지 않는다.
 
-근거: Microsoft Writing Style Guide, "Use technical terms carefully"(「Aim for one term, one concept」) (https://learn.microsoft.com/en-us/style-guide/word-choice/use-technical-terms-carefully); Google developer documentation style guide, "Code in text" (https://developers.google.com/style/code-in-text).
+근거: Microsoft Writing Style Guide, 「Use technical terms carefully」("Aim for one term, one concept") (https://learn.microsoft.com/en-us/style-guide/word-choice/use-technical-terms-carefully); Google developer documentation style guide, 「Code in text」 (https://developers.google.com/style/code-in-text).
 
 ## 제목과 참조는 독자가 찾아가는 길이다
 
@@ -141,13 +141,13 @@ description: 독자가 읽는 문서를 쓰거나 고치거나 리뷰하기 전�
 **규칙**
 - 제목은 그 절의 내용을 가리키는 말로 쓴다. 제목 위계를 건너뛰지 않는다.
 - 다른 장, 절, 표, 그림은 형식이 주는 참조 기능(LaTeX의 `\ref`·`\nameref`, Markdown의 링크)으로 가리킨다. 이름이나 번호를 글자로 쓰지 않는다.
-- 링크 텍스트는 앞뒤 문장 없이도 가는 곳을 말한다. 「여기」, 「이 문서」로 쓰지 않는다.
+- 링크 텍스트는 앞뒤 문장 없이도 가는 곳을 말한다. '여기', '이 문서'로 쓰지 않는다.
 - 텍스트 파일(Markdown, 에이전트 지시문)의 절에 번호를 붙이지 않고 제목으로 가리킨다. 번호는 형식이 자동으로 매길 때와, 순서가 뜻을 갖는 절차에만 쓴다.
 
 **확인할 것**
 - [ ] 문서 안의 참조가 모두 참조 기능으로 되어 있고, 빌드나 링크 검사에서 깨진 참조가 없다.
 
-근거: Google developer documentation style guide, "Headings and titles" (https://developers.google.com/style/headings), "Cross-references and linking" (https://developers.google.com/style/cross-references).
+근거: Google developer documentation style guide, 「Headings and titles」 (https://developers.google.com/style/headings), 「Cross-references and linking」 (https://developers.google.com/style/cross-references).
 
 ## 보강과 재작성은 선례와 이전 버전에 대 본다
 

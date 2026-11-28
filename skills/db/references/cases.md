@@ -5,8 +5,8 @@
 ## 업무 관계와 기록용 참조를 가른다
 
 **로깅용 FK가 업무 관계와 섞임 (2026-11-26)**
-- ❌ 모델마다 `createdByUserId`와 그 relation이 업무 FK 사이에 끼어 있다. User 모델의 back-relation에는 `roles`, `sessions`, `member`, `assignedTasks` 같은 업무 관계와 `files`, `fileContents`, `signatureImages`처럼 만든 기록이 한 줄로 섞여 있다. 감사 기록(`Audit`, `History`)은 행위자를 plain ID로 두는데, 다른 테이블의 「만든 사람」은 FK다.
-- ✅ 「로깅용 FK라던지 이런 것들을 가시적으로 안 나눠놓거나 개념별로 안 띄워놓거나」 하지 않는다. 기록용 참조를 업무 관계와 따로 보이게 둔다.
+- ❌ 모델마다 `createdByUserId`와 그 relation이 업무 FK 사이에 끼어 있다. User 모델의 back-relation에는 `roles`, `sessions`, `member`, `assignedTasks` 같은 업무 관계와 `files`, `fileContents`, `signatureImages`처럼 만든 기록이 한 줄로 섞여 있다. 감사 기록(`Audit`, `History`)은 행위자를 plain ID로 두는데, 다른 테이블의 '만든 사람'은 FK다.
+- ✅ "로깅용 FK라던지 이런 것들을 가시적으로 안 나눠놓거나 개념별로 안 띄워놓거나" 하지 않는다. 기록용 참조를 업무 관계와 따로 보이게 둔다.
 
 ## schema는 개념별로 묶고, 모델 안은 같은 순서로 나눠 쓴다
 
@@ -18,7 +18,7 @@
 
 **화면 층에서만 나눔 (2026-11-09)**
 - ❌ 목록의 커서 방식과 쪽 번호 방식을 화면과 훅 층에서만 나누는 안을 낸다.
-- ✅ 「애초에 DB 단계에서 끌어오는 것부터 커서 방식이랑 페이지 방식이랑 나뉘어야 했다」
+- ✅ "애초에 DB 단계에서 끌어오는 것부터 커서 방식이랑 페이지 방식이랑 나뉘어야 했다"
 
 ## 관계는 ORM에 먼저 선언한다
 
