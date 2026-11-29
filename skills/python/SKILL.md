@@ -18,6 +18,7 @@ description: pyproject.toml, setup.py, requirements.txt가 있는 저장소에�
 | Python 버전과 의존성 고정 | `requires-python`, 패키지 매니저와 lockfile(uv와 `uv.lock` 등) |
 | 포매터와 lint | ruff |
 | 타입 검사 | pyright 계열(basedpyright, pyright). LSP와 결과가 어긋나지 않는다 |
+| 슬롭을 막는 검사(`qef:dev`의 「강하게 잡을지는 틀렸을 때 어떻게 되는지로 정한다」) | basedpyright `typeCheckingMode = "recommended"`(모든 진단 규칙을 켜고 `failOnWarnings`로 경고도 실패시킨다. `reportAny`, `reportExplicitAny`가 들어 있다), ruff `PGH003`(규칙 코드 없는 `type: ignore`), ruff `TID251`(`banned-api`로 `unittest.mock.patch` 같은 모듈 mock을 막는다) |
 | 테스트 실행기 | pytest와 pytest-randomly(「테스트할 때」) |
 | 의존 규칙 검사 | import-linter(`qef:layout`의 「의존 규칙은 검사로 둔다」) |
 | 코드 찾기 | Claude Code `pyright-lsp` 플러그인과 pyright |
