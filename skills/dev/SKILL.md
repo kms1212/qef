@@ -54,6 +54,8 @@ description: 코드를 읽거나 쓰기 전에 호출한다.
   | 푼 비용이 그 위치에서 끝나는가? | 조회 비용이 데이터 전체로 퍼지거나 결과를 예측하기 어려워진다 | 글자 하나를 읽고 끝난다 |
 
 - 잡는 것은 검사를 늘리는 것이 아니다. 경계 한 곳에서 파싱해 정확한 타입으로 변환하고 내부에서는 다시 검증하지 않는다. 수단은 대체로 타입과 DB 제약 조건, 경계에서의 거부, 정적 분석, 테스트, 규칙 문구 순으로 강하다.
+- 판단이 필요 없는 코드 규칙은 글로 두지 않고 그 스택의 lint와 타입 검사 설정으로 둔다. 글은 쓰는 쪽이 기억해야 지켜지고, 검사는 어긴 자리에서 걸리기 때문이다. 정상적인 코드라도, 쓰지 않아도 큰 문제가 없고 쓰면 슬롭을 만들 위험이 큰 패턴은 이 검사로 막는다. 언어마다의 후보는 그 언어 skill의 「들일 때」에, 의존 규칙은 `qef:layout`의 「의존 규칙은 검사로 둔다」에 있다. 이미 있는 코드에 들일 때는 `qef:refactor`의 「이미 있는 코드에 검사를 들인다」를 따른다.
+- 검사 규칙은 실패로 켜거나 끈다. 통과하는 경고로 두지 않는다. 경고는 고치지 않아도 넘어가서, 잡지도 넘어가지도 않은 채 쌓이기 때문이다.
 - 넘어가는 것은 방치가 아니다. 사람이 보고 고치게 보여 주거나 나중에 바꾸기 쉽게 둔다. 화면은 사람의 입력을 정제해 형식에 맞추고, 서버는 엄격하게 받는다. 둘 다 판정한다.
 - 잡는 것과 하드코딩은 다르다. 값의 형태와 종류는 잡고, 바뀌는 값은 데이터로 둔다(`qef:model`).
 - API는 쓰는 쪽이 우리 것뿐이어도 잡는다. 받아 준 값은 저장에 남는다.
@@ -64,8 +66,9 @@ description: 코드를 읽거나 쓰기 전에 호출한다.
 **확인할 것**
 - [ ] 저장과 API에 남는 값은 경계 한 곳에서 정확한 타입으로 바뀐다.
 - [ ] 같은 검증이 내부에서 되풀이되지 않는다.
+- [ ] 판단이 필요 없는 규칙을 글로만 두지 않았고, 검사 규칙 가운데 통과하는 경고로 둔 것이 없다.
 
-사례는 `qef:layout`의 [references/examples.md](../layout/references/examples.md)의 「위치마다 다른 엄격함」에도 있다. 근거: Alexis King, 「Parse, don't validate」(경계에서 한 번 파싱하면 다시 검사할 필요가 없다) (https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/).
+사례는 `qef:layout`의 [references/examples.md](../layout/references/examples.md)의 「위치마다 다른 엄격함」에도 있다. 근거: Alexis King, 「Parse, don't validate」(경계에서 한 번 파싱하면 다시 검사할 필요가 없다) (https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/). nkzw-tech, 「oxlint-config」 README("Error, Never Warn: Warnings are noise and get ignored.") (https://github.com/nkzw-tech/oxlint-config). dmmulroy, 「anti-slop」 README("reject low-evidence and low-signal TypeScript and JavaScript patterns") (https://github.com/dmmulroy/anti-slop).
 
 ## 쓰기 전에 이미 있는 것을 찾는다
 
