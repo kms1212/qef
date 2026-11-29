@@ -17,7 +17,8 @@ description: package.json이나 tsconfig.json이 있는 저장소에서 일하�
 |---|---|
 | Node와 패키지 매니저 버전 고정 | `package.json`의 `engines`와 `packageManager`, lockfile |
 | 타입 검사 | `tsconfig.json`의 `strict` |
-| 포매터와 lint | Biome(포맷과 lint를 함께 맡는다), 또는 ESLint(typescript-eslint)와 Prettier |
+| 포매터와 lint | Oxlint와 Oxfmt, Biome(포맷과 lint를 함께 맡는다), 또는 ESLint(typescript-eslint)와 Prettier |
+| 슬롭을 막는 lint 규칙(`qef:dev`의 「강하게 잡을지는 틀렸을 때 어떻게 되는지로 정한다」) | Oxlint는 `@cloudflare/oxlint-config`(type-aware `no-unsafe-*`, `no-unsafe-type-assertion`, `no-floating-promises`와 dmmulroy/anti-slop 규칙 12개가 들어 있다). ESLint는 typescript-eslint의 같은 이름 규칙. 모듈 mock 금지와 읽기 쉬운 빈 줄은 이 preset에 없고 포매터도 빈 줄을 새로 만들지 않으므로, Oxlint에서는 anti-slop의 `no-module-mocking`, `require-readable-spacing`을 vendor하고 원본 커밋을 기록한다 |
 | 테스트 실행기 | 단위는 Vitest, 브라우저는 Playwright(「테스트할 때」) |
 | 의존 규칙 검사 | dependency-cruiser(`qef:layout`의 「의존 규칙은 검사로 둔다」) |
 | 코드 찾기 | Claude Code `typescript-lsp` 플러그인과 `typescript-language-server`, `typescript` |
