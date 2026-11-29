@@ -18,12 +18,13 @@ Claude Code는 skill 목록에서 각 skill의 이름과 description을 봅니�
 
 ## hook과 agent
 
-QEF는 skill과 함께 hook 셋과 agent 하나를 설치합니다. 다음 표에서 장치마다 언제 걸리고 무엇을 하는지 찾을 수 있습니다.
+QEF는 skill과 함께 hook 넷과 agent 하나를 설치합니다. 다음 표에서 장치마다 언제 걸리고 무엇을 하는지 찾을 수 있습니다.
 
 | 장치 | 걸리는 때 | 하는 일 |
 |---|---|---|
 | compaction 이어받기 | `PreCompact`, `SessionStart`(`compact`) | compaction 요약을 비우게 하고, 압축 뒤에 사용자 메시지와 다른 세션이 보낸 메시지를 transcript에서 원문 그대로 다시 넣습니다. |
 | 기본 agent 막기 | `PreToolUse`(`Agent`) | Claude Code의 기본 agent(`general-purpose`, `Explore`, `Plan`, `claude`)를 막습니다. 일을 직접 가리키는 agent를 고르고, 맞는 것이 없으면 `qef:general`을 쓰게 합니다. |
+| git 명령 막기 | `PreToolUse`(`Bash`, terminal 패널에 명령을 넣는 도구) | `qef:git`이 금지한 git 명령 가운데 글자만으로 가릴 수 있는 것을 막습니다. `git stash`(`list`, `show`는 허용), `git add -A`·`.`·`-u`, `git commit -a`, `--no-verify`, 경로 없는 `git reset`과 `--hard`, 작업 트리를 되돌리는 `checkout`·`restore`·`switch -f`, `git clean -f`, force push가 그것이고, 막은 이유와 대신 할 일을 돌려줍니다. `sh -c`, `&&`, subshell 안의 명령도 봅니다. |
 | 세션을 시작한 뒤 | `PostToolUse`(`mcp__ccd_session__start_session`) | 새로 시작한 세션의 결과를 이 세션이 이어받지 않으면, 곧바로 떼어 최상위 세션으로 두게 합니다. |
 | `qef:general` | subagent로 부를 때 | 범용 subagent입니다. 일을 시작하기 전에 이 일을 직접 가리키는 다른 agent 정의가 있는지 보고, 있으면 그쪽으로 돌려보냅니다. |
 
