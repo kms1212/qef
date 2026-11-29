@@ -21,11 +21,12 @@ description: 규칙, skill, 에이전트 지시문, 메모리를 쓰거나 고�
   4. 다른 규칙과 맞는지
 - 에이전트의 잘못된 행동은 규칙, 지시, 구조 가운데 무엇인가가 잘못됐다는 신호로 보고 그 원인을 찾아 고친다. '앞으로 주의한다'는 문장을 더하지 않는다.
 - 판단이 필요한 위반(단어를 어떻게 썼는가 같은)은 hook이나 테스트로 검사하지 않는다. hook, deny, 검사는 결정론적으로 가릴 수 있는 것에만 쓴다.
+- 지시에 일반적인 검증·재확인 단계를 더하지 않는다. 끝내기 전에 검증한다, 다시 확인한다, 검증용 subagent를 둔다, 단계마다 테스트를 돌린다 같은 것이다. 모델은 시키지 않아도 스스로 검증해서, 이런 지시는 검증을 겹치게 하고 시간만 늘린다. 대신 무엇에 대 보아 판단하는지(요구사항, Done When)를 적는다. 사용자가 정한 검사 시점은 그 자리에 둔다.
 
 **확인할 것**
 - [ ] 더한 규칙마다 위 네 가지에 답한 근거가 있다.
 
-근거: Claude Code, 「Best practices」("every line in it takes a little of Claude's attention on every task, whether it's relevant or not", "If something has to happen every time, make it a hook, a deny rule, or a managed setting") (https://code.claude.com/docs/en/best-practices).
+근거: Claude Code, 「Best practices」("every line in it takes a little of Claude's attention on every task, whether it's relevant or not", "If something has to happen every time, make it a hook, a deny rule, or a managed setting") (https://code.claude.com/docs/en/best-practices). Anthropic, 「Prompting Claude Opus 5」 「Task scope and over-verification」("instructions like these cause over-verification on Claude Opus 5") (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5).
 
 ## 규칙은 수명과 범위에 맞는 자리에 둔다
 

@@ -1,11 +1,13 @@
 ---
 name: testing
-description: 테스트를 쓰거나 고치기 전에, 그리고 테스트가 실패했을 때 호출한다.
+description: 테스트를 쓰거나 고치거나 돌리기 전에, 그리고 테스트가 실패했을 때 호출한다.
 ---
 
 # testing
 
-테스트는 맞는지를 확인하는 도구이고 구조를 정하지 않는다. 테스트 통과는 일이 끝났다는 근거가 아니다. 끝났는지는 요구사항에 대 본다(OpenSpec 변경이면 proposal의 Done When).
+테스트는 정해 둔 동작이 바뀐 코드에서 깨지지 않았는지 보는 검사 하나다. 구조를 정하지 않고, 일의 상태도 정하지 않는다. 맞게 만들었는지, 끝났는지, 무엇이 남았는지는 요구사항(OpenSpec 변경이면 proposal의 Done When), 기록(tasks, 커밋, 작업 트리), 코드를 읽어 판단하고, 테스트 결과는 그 판단의 근거 가운데 하나일 뿐이다. 테스트 통과는 일이 끝났다는 근거가 아니다. 모델은 시키지 않아도 스스로 검증하고 테스트를 통과시키는 쪽으로 기울어서, 테스트를 돌리는 것은 기본 동작이 아니라 「언제 돌리는가」의 이유가 있을 때만 하는 일이다.
+
+근거: Anthropic, 「Prompting Claude Opus 5」 「Task scope and over-verification」("Claude Opus 5 verifies its own work without being told to.") (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5). Anthropic, 「Prompting best practices」("Tests are there to verify correctness, not to define the solution") (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 절마다 의도, 규칙, 확인할 것을 둔다. 규칙에 없는 상황은 그 절의 의도로 판단한다. 사용자가 실제 프로젝트에서 짚은 장면은 [references/cases.md](references/cases.md)에 있다.
 
@@ -19,11 +21,12 @@ description: 테스트를 쓰거나 고치기 전에, 그리고 테스트가 실
 - push하기 전에 CI가 돌릴 검사를 로컬에서 돌리는 것은 `qef:git`의 「합치고 올린 결과를 확인한다」를 따른다.
 - 같은 무거운 명령을 동시에 둘 돌리지 않는다. 이미 돌린 결과가 있고 그 뒤로 바뀐 것이 없으면 다시 돌리지 않고 그 기록을 본다. 바뀐 것이 있으면 그 결과는 지금 상태의 근거가 아니다.
 - 커밋 훅에는 린트와 포맷만 건다. 전체 테스트를 걸지 않는다.
-- 테스트와 상관없는 일(데이터 행 하나 지우기 같은 것)에 테스트를 돌리지 않는다. 코드, 빌드·CI 설정, 의존성을 바꾼 일은 테스트와 상관없는 일이 아니다.
+- 테스트는 그 결과가 지금 할 답이나 다음 행동을 바꿀 때만 돌린다. 결과가 어느 쪽이든 답과 행동이 같으면 돌리지 않는다. 그런 결과는 시간만 쓰고 새 사실을 주지 않기 때문이다. 상태나 남은 일을 묻는 질문에는 기록(tasks, 커밋, 작업 트리, 이미 돌린 테스트 기록)을 읽어 답한다. 끝났다는 기록(tasks의 체크, 커밋)이 없는 일은 테스트 결과와 상관없이 남은 일이다. 테스트와 상관없는 일(데이터 행 하나 지우기 같은 것)도 같다. 코드, 빌드·CI 설정, 의존성을 바꾼 일은 테스트와 상관없는 일이 아니다.
 - 무거운 명령을 어떻게 돌리고 그 결과를 어떻게 다루는지는 `qef:command`를 따른다.
 
 **확인할 것**
 - [ ] 일을 끝내는 세션이면, 끝났다고 보고하기 전에 전체 테스트를 한 번 돌렸고 그 뒤로는 바뀐 부분만 돌렸다.
+- [ ] 돌린 테스트마다 그 결과가 바꿀 답이나 행동을 댈 수 있다.
 
 ## 실패를 만났을 때
 
