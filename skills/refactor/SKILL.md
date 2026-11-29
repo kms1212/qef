@@ -1,6 +1,6 @@
 ---
 name: refactor
-description: 이미 있는 코드의 이름·위치·구조를 바꾸거나 옛 것을 새 것으로 바꾸기 전에 호출한다.
+description: 이미 있는 코드의 이름·위치·구조를 바꾸거나 옛 것을 새 것으로 바꾸기 전에, 그리고 이미 있는 코드에 lint·타입 검사 같은 검사를 들이기 전에 호출한다.
 ---
 
 # refactor
@@ -57,6 +57,26 @@ description: 이미 있는 코드의 이름·위치·구조를 바꾸거나 옛 
 
 **확인할 것**
 - [ ] 바꾸기 전과 후의 프로젝트 검사 결과를 비교했고, 보고로 남긴 것은 검사로 확인할 수 없는 것뿐이다.
+
+## 이미 있는 코드에 검사를 들인다
+
+**의도.** 새 검사를 켜고 걸린 곳을 한꺼번에 고치면, 어느 수정이 어느 규칙 때문인지 볼 수 없고 규칙 하나만 되돌릴 수도 없다. 통과시키려고 규칙을 끄거나 타입을 속이면 검사가 있어도 아무것도 잡지 못한다.
+
+**규칙**
+- 이미 있는 코드에 lint 규칙, 타입 검사, 의존 규칙 같은 검사를 들일 때는 아래 차례로 한다.
+  1. 검사를 들이고, 새로 걸리는 규칙만 프로젝트 설정에서 잠시 끈다. 통과하는 이 상태를 기준 커밋으로 낸다.
+  2. 잠시 끈 규칙 하나를 풀고, 걸린 곳을 고치고, 그 설정과 수정을 한 커밋에 담는다. 수정이 코드의 동작이나 타입을 바꾸면 그 부분의 테스트와 타입 검사를 돌린다.
+  3. 잠시 끈 규칙이 남지 않을 때까지 2를 되풀이한다.
+- 잠시 끈 규칙은 아직 켜지 않은 규칙이다. 옛것과 새것을 함께 돌리는 조건이 아니고, 이 차례가 끝나면 남지 않는다.
+- 끈 채로 둘 규칙은 사용자가 정한다. 그 규칙을 끈 자리 옆에 이유를 적고, 될 수 있으면 그 규칙이 맞지 않는 파일로 범위를 좁힌다.
+- 통과시키려고 disable 주석, 심각도 낮추기, 근거 없는 타입 단언, 넓은 타입으로 넓혔다가 되돌리기를 쓰지 않는다. 검사가 잡아야 할 것을 가리기 때문이다. 걸린 곳은 그 규칙이 가리키는 원인을 고친다.
+
+**확인할 것**
+- [ ] 규칙마다 그 규칙을 켠 설정과 걸린 곳의 수정이 한 커밋에 있다.
+- [ ] 끈 채로 남은 규칙은 모두 사용자가 정한 것이고, 끈 자리 옆에 이유가 있다.
+- [ ] 통과시키려고 넣은 disable 주석, 심각도 낮추기, 근거 없는 단언이 없다.
+
+근거: cloudflare, 「migrate-oxlint-config」 skill(passing baseline, one rule per commit) (https://github.com/cloudflare/oxlint-config/blob/main/skills/migrate-oxlint-config/SKILL.md). dmmulroy, 「install-anti-slop」 skill("Do not suppress rules, weaken rule severity, add unsafe casts, or mechanically launder types to make lint pass.") (https://github.com/dmmulroy/anti-slop/blob/main/skills/install-anti-slop/SKILL.md).
 
 ## 기계적인 변경
 
