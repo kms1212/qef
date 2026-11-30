@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: subagent나 다른 세션에 일을 맡기기 전에, 다른 세션이 시작했거나 넘겨받은 세션으로 일을 시작할 때, 그리고 맡긴 일의 질문과 결과를 다루기 전에 호출한다.
+description: 조사, 리뷰, 대조처럼 여러 파일이나 페이지를 읽는 일을 시작하기 전에, subagent나 다른 세션에 일을 맡기기 전에, 다른 세션이 시작했거나 넘겨받은 세션으로 일을 시작할 때, 그리고 맡긴 일의 질문과 결과를 다루기 전에 호출한다.
 ---
 
 # delegate
@@ -26,6 +26,28 @@ description: subagent나 다른 세션에 일을 맡기기 전에, 다른 세션
 
 **확인할 것**
 - [ ] 세션을 시작하면서 종류를 판정했고, 그 종류의 일을 했다.
+
+## 맡길지는 읽은 원본을 이 세션이 다시 쓰는지로 정한다
+
+**의도.** 결과만 쓰면 되는 일을 이 세션에서 하면 검색 결과, 로그, 파일 내용이 context를 채워 뒤의 판단에 쓸 자리가 줄고 compaction이 앞당겨진다. 반대로 몇 번의 도구 호출로 끝나는 일이나 이 세션이 원본을 이어서 써야 하는 일을 맡기면, 지시를 쓰고 결과를 확인하는 비용이 일보다 커지고 맡은 쪽은 맥락 없이 판단한다.
+
+**규칙**
+- 조사, 리뷰, 대조처럼 여러 파일이나 페이지를 읽는 일은 시작하기 전에 아래 표로 어디서 할지 정한다. 표에 없는 일은 '읽은 원본을 이 세션이 다시 판단에 쓰는가'로 정한다.
+
+| 일 | 하는 곳 |
+|---|---|
+| 사용자에게 묻거나 보여 주며 진행하는 일, 읽은 원본을 이 세션이 이어서 판단에 쓰는 일, 몇 번의 도구 호출로 끝나는 일 | 이 세션에서 직접 한다 |
+| 원본은 버리고 결과만 이 세션이 쓰면 되는 일(조사, 리뷰, 대조)이고, 입력과 결과가 한 subagent의 context에 들어가는 일 | 이 일을 직접 가리키는 description의 subagent 하나에 맡긴다. 맞는 것이 없을 때만 `qef:general`을 쓴다 |
+| 위와 같지만 지금 대화의 맥락을 많이 알아야 하는 일, 같은 출발점에서 여러 방법을 시도하는 일 | fork로 맡긴다 |
+| 한 subagent의 context에 들어가지 않는 일 | 「일은 관리할 수 있게 나눈다」대로 나눠 차례로 맡긴다 |
+
+- 자기 작업을 검증하거나 다시 확인하려고 subagent를 띄우지 않는다. 모델은 시키지 않아도 스스로 검증해서, 검증이 겹치고 비용만 늘기 때문이다.
+
+**확인할 것**
+- [ ] 이 세션에서 직접 읽은 원본마다, 그 원본을 이 세션이 다시 판단에 썼거나 몇 번의 도구 호출로 끝난 일이었다.
+- [ ] 맡긴 일마다 결과만 쓰면 되는 일이었고, 자기 작업의 검증이 아니었다.
+
+근거: Claude Code, 「Create custom subagents」("Use one when a side task would flood your main conversation with search results, logs, or file contents") (https://code.claude.com/docs/en/sub-agents). Anthropic, 「Prompting Claude Opus 5」 「Controlling subagent spawning」("Delegation is worthwhile for genuinely independent, sizeable tracks of work, but it multiplies cost and time when applied to small tasks.") (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5).
 
 ## 맡긴 일은 맡은 쪽이 하고, 맡긴 쪽은 맡긴 역할만 한다
 
