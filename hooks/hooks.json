@@ -11,7 +11,14 @@
       { "matcher": "Bash|mcp__terminal__run_in_terminal", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/git-gate.py" }] }
     ],
     "PostToolUse": [
-      { "matcher": "mcp__ccd_session__start_session", "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/after-start-session.sh" }] }
+      { "matcher": "mcp__ccd_session__start_session", "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/after-start-session.sh" }] },
+      { "matcher": "SubagentHandback", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/defect-ledger.py" }] }
+    ],
+    "SubagentStop": [
+      { "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/defect-ledger.py" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/defect-ledger.py" }] }
     ]
   }
 }
