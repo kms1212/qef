@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keep the skill for the work at hand near the end of the context.
 UserPromptSubmit: ask for the skill that fits the turn before any work.
-PostToolBatch: after a batch without a Skill call, show the skills called and named this turn and ask again.
+PostToolBatch: after a batch without a Skill call, show the skills called and named this turn and ask again; after a batch that mixed a Skill call with other tools, ask for skills on their own.
 PreToolUse(Skill): Claude Code re-adds a skill body only when it differs from the copy in context. Give the call the arguments of the skill's last copy while that copy is near, so only a short note is added; once the context has grown past REFRESH_TOKENS since it, or a compaction came between, give it the load time instead, so the full body is added again where the work is."""
 import datetime
 import glob
@@ -20,8 +20,11 @@ USAGE_KEYS = ("input_tokens", "cache_read_input_tokens", "cache_creation_input_t
 TURN_START = (
     "이 턴의 일을 시작하기 전에, 그 일을 가리키는 description의 skill을 골라 부른다. 앞 턴에 부른 skill도 다시 부른다. "
     "앞에 실린 본문이 멀리 있으면 다시 부를 때 지금 위치에 다시 실리고, 멀리 있는 본문은 덜 지켜지기 때문이다. "
-    "맞는 skill이 없으면 그렇다고 알린다."
+    "맞는 skill이 없으면 그렇다고 알린다. "
+    "skill은 다른 도구와 같은 묶음에 넣지 않고 먼저 따로 부른다. 같은 묶음의 다른 도구는 skill 본문을 읽기 전에 실행되고, "
+    "이 hook이 skill 호출 인자를 바꾸면 auto mode가 같은 묶음의 다른 호출을 판정하지 못하기 때문이다."
 )
+MIXED_BATCH = "방금 묶음에서 skill을 다른 도구와 함께 불렀다. skill은 따로 먼저 부른다."
 
 
 def entries(path):
@@ -114,7 +117,10 @@ def known_skills(data, called_ever):
 
 
 def remind_after_batch(data):
-    if any(call.get("tool_name") == "Skill" for call in data.get("tool_calls") or []):
+    tools = [call.get("tool_name") for call in data.get("tool_calls") or []]
+    if "Skill" in tools:
+        if any(tool != "Skill" for tool in tools):
+            emit("PostToolBatch", additionalContext=MIXED_BATCH)
         return
     called_ever, called, texts = set(), [], []
     for entry in entries(data["transcript_path"]):
