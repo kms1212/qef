@@ -18,7 +18,7 @@ Claude Code는 skill 목록에서 각 skill의 이름과 description을 봅니�
 
 ## hook과 agent
 
-QEF는 skill과 함께 hook 다섯과 agent 하나를 설치합니다. 다음 표에서 장치마다 언제 걸리고 무엇을 하는지 찾을 수 있습니다.
+QEF는 skill과 함께 hook 여섯과 agent 하나를 설치합니다. 다음 표에서 장치마다 언제 걸리고 무엇을 하는지 찾을 수 있습니다.
 
 | 장치 | 걸리는 때 | 하는 일 |
 |---|---|---|
@@ -27,6 +27,7 @@ QEF는 skill과 함께 hook 다섯과 agent 하나를 설치합니다. 다음 �
 | git 명령 막기 | `PreToolUse`(`Bash`, terminal 패널에 명령을 넣는 도구) | `qef:git`이 금지한 git 명령 가운데 글자만으로 가릴 수 있는 것을 막습니다. `git stash`(`list`, `show`는 허용), `git add -A`·`.`·`-u`, `git commit -a`, `--no-verify`, 경로 없는 `git reset`과 `--hard`, 작업 트리를 되돌리는 `checkout`·`restore`·`switch -f`, `git clean -f`, force push가 그것이고, 막은 이유와 대신 할 일을 돌려줍니다. `sh -c`, `&&`, subshell 안의 명령도 봅니다. |
 | 세션을 시작한 뒤 | `PostToolUse`(`mcp__ccd_session__start_session`) | 새로 시작한 세션의 결과를 이 세션이 이어받지 않으면, 곧바로 떼어 최상위 세션으로 두게 합니다. |
 | 돌려받은 결함 원장 | `PostToolUse`(`SubagentHandback`), `SubagentStop`, `Stop` | subagent가 맡은 범위 밖이라 고치지 않고 `DEFECT:` 줄로 돌려준 결함을 세션별 원장 `.qef/defects/<session_id>.md`에 옮깁니다. 원장에 닫히지 않은 항목이 있으면, 돌고 있는 background 작업이 없을 때 턴을 끝내지 못하게 합니다. 항목은 바로 아래 `- 근거:` 줄(고친 커밋, 결함이 아닌 근거, 사용자 결정을 남긴 위치)이 있어야 닫힙니다. |
+| 빠진 skill·도구 알리기 | `SessionStart`(`compact` 제외) | QEF가 요구하는 것(`required.json`)과 프로젝트가 요구하는 것(`.qef/required.json`) 가운데 이 머신에 없는 skill과 MCP 서버를 사용자에게 알리고, 에이전트가 첫 답에서 알리고 설치를 요청하게 합니다. 설치는 하지 않습니다. 목록 파일은 `skills`(이름, plugin skill은 `plugin:skill`)와 `mcpServers`(서버 이름) 두 배열입니다. |
 | `qef:general` | subagent로 부를 때 | 범용 subagent입니다. 일을 시작하기 전에 이 일을 직접 가리키는 다른 agent 정의가 있는지 보고, 있으면 그쪽으로 돌려보냅니다. |
 
 compaction 요약은 원문을 잃고, 요약에 남은 내용을 기록으로 착각하게 합니다. 그래서 요약 대신 원문을 다시 넣습니다.
