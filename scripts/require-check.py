@@ -40,6 +40,7 @@ def parent_plugin_dirs():
         except (OSError, StopIteration, ValueError):
             break
         dirs += [args[i + 1] for i, a in enumerate(args[:-1]) if a == "--plugin-dir"]
+        dirs += [a.split("=", 1)[1] for a in args if a.startswith("--plugin-dir=")]
         pid = ppid
     return dirs
 
