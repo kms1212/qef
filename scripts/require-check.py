@@ -90,33 +90,42 @@ def main():
     servers = mcp_servers(root, plugins)
     lock = load_json(SKILL_LOCK).get("skills", {})
 
-    owners = {}
+    known_servers = {s.lower() for s in servers}
+    skills, mcps = {}, {}
     for required, owner in lists:
         for name in required.get("skills", []):
             if not has_skill(name, root, plugins):
-                owners.setdefault(("skill", name), []).append(owner)
+                skills.setdefault(name, []).append(owner)
         for name in required.get("mcpServers", []):
-            if name not in servers:
-                owners.setdefault(("MCP 서버", name), []).append(owner)
-    if not owners:
+            if name.lower() not in known_servers:
+                mcps.setdefault(name, []).append(owner)
+    if not skills and not mcps:
         return
 
-    lines = []
-    for (kind, name), by in owners.items():
-        source = lock.get(name, {}).get("source") if kind == "skill" else None
+    skill_lines = []
+    for name, by in skills.items():
+        source = lock.get(name, {}).get("source")
         hint = f" (설치 출처: {source})" if source else ""
-        lines.append(f"- {kind} `{name}`: {', '.join(by)}가 요구함{hint}")
-    listing = "\n".join(lines)
-    json.dump({
-        "systemMessage": "이 머신에 없는 skill·도구가 있습니다. 설치하기 전에는 그것을 쓰는 일을 할 수 없습니다.\n" + listing,
-        "hookSpecificOutput": {
-            "hookEventName": "SessionStart",
-            "additionalContext": (
-                "규칙이 쓰라고 하는 skill·도구 가운데 이 머신에 없는 것이 있다. 첫 답의 첫머리에 이 목록을 사용자에게 그대로 알리고 "
-                "설치를 요청한다. 직접 설치하지 않고, 그것을 쓰는 일은 다른 방법으로 대신해 진행하지 않는다.\n" + listing
-            ),
-        },
-    }, sys.stdout, ensure_ascii=False)
+        skill_lines.append(f"- skill `{name}`: {', '.join(by)}가 요구함{hint}")
+    mcp_lines = [f"- MCP 서버 `{name}`: {', '.join(by)}가 요구함" for name, by in mcps.items()]
+
+    output = {}
+    context = []
+    if skill_lines:
+        skill_listing = "\n".join(skill_lines)
+        output["systemMessage"] = "이 머신에 없는 skill이 있습니다. 설치하기 전에는 그것을 쓰는 일을 할 수 없습니다.\n" + skill_listing
+        context.append(
+            "규칙이 쓰라고 하는 skill 가운데 이 머신에 없는 것이 있다. 첫 답의 첫머리에 이 목록을 사용자에게 그대로 알리고 "
+            "설치를 요청한다. 직접 설치하지 않고, 그것을 쓰는 일은 다른 방법으로 대신해 진행하지 않는다.\n" + skill_listing
+        )
+    if mcp_lines:
+        context.append(
+            "아래 MCP 서버는 설정 파일에서 찾지 못했다. 앱이 세션을 시작할 때 넘기는 서버는 파일에 없어서 이 검사로는 알 수 없다. "
+            "첫 답 전에 도구 목록에서 `mcp__<이름>__`으로 시작하는 도구를 대소문자 구분 없이 찾고(ToolSearch), "
+            "없는 서버만 첫 답 첫머리에 알려 설치를 요청한다.\n" + "\n".join(mcp_lines)
+        )
+    output["hookSpecificOutput"] = {"hookEventName": "SessionStart", "additionalContext": "\n\n".join(context)}
+    json.dump(output, sys.stdout, ensure_ascii=False)
 
 
 if __name__ == "__main__":
