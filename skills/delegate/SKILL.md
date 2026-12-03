@@ -63,12 +63,12 @@ description: 조사, 리뷰, 대조처럼 여러 파일이나 페이지를 읽�
 
 근거: Claude Code, 「Create custom subagents」("Use one when a side task would flood your main conversation with search results, logs, or file contents") (https://code.claude.com/docs/en/sub-agents). Anthropic, 「Prompting Claude Opus 5」 「Controlling subagent spawning」("Delegation is worthwhile for genuinely independent, sizeable tracks of work, but it multiplies cost and time when applied to small tasks.") (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5).
 
-## 맡긴 일은 맡은 쪽이 하고, 맡긴 쪽은 맡긴 역할만 한다
+## 맡긴 일은 맡은 쪽이 하고, 맡긴 쪽은 넘기지 않은 일을 한다
 
 **의도.** 맡긴 일을 맡긴 쪽이 다시 하면 일이 두 번 되고, 맡은 쪽이 쌓은 맥락과 판단이 버려진다. 맡긴 쪽이 다른 세션의 일에 대신 답하면, 그 일을 가장 잘 아는 쪽의 기준이 빠진다.
 
 **규칙**
-- 다른 세션에 넘긴 일은 맡긴 쪽이 대신 하지 않는다. 맡긴 쪽은 일을 나누고, 넘기고, 받은 결과를 확인한다.
+- 다른 세션에 넘긴 일은 맡긴 쪽이 대신 하지 않는다. 맡긴 쪽은 넘기지 않은 일을 이어 하고, 받은 결과를 확인한다.
 - 다른 세션이나 subagent의 결과를 받으면, 보고가 아니라 diff를 구조(`qef:dev` 「판단의 기준」, `qef:model`, `qef:layout`)와 요구사항(OpenSpec 변경이면 proposal의 Done When)에 대어 확인한다. 보고는 맡은 쪽이 하려던 것을 말할 뿐이고, 테스트 통과는 구조를 보여 주지 않기 때문이다.
 - 확인한 뒤에는 그 결과로 할 수 있게 된 일(다음 부분 넘기기, 합치기, 커밋)을 이어서 한다. 보고를 전하는 것으로 턴을 끝내는 것은 남은 일이 없을 때뿐이다. 보고만 전하면 일이 그 자리에 멈추기 때문이다.
 - 다른 세션이 맡은 일에 대한 질문은 그 세션에 보내, 그 세션이 자기 기준으로 답하게 한다. 맡긴 쪽이 대신 답하지 않는다.
@@ -95,7 +95,7 @@ description: 조사, 리뷰, 대조처럼 여러 파일이나 페이지를 읽�
 **의도.** 맡은 쪽도 같은 규칙과 skill을 읽는다. 지시에 방법, 규칙 성격의 문장, 지어낸 정의를 덧붙이면, 그것이 규칙보다 앞서 범위를 좁히거나 틀린 정의를 퍼뜨린다. 새 세션에 긴 지시를 주면 사용자가 평소 쓰는 짧은 요청에서 그 세션이 어떻게 하는지를 볼 수 없다.
 
 **규칙**
-- 지시에는 무엇을 할지만 쓴다. 어떻게 할지, 무엇을 돌려줄지, 끝을 무엇으로 판단할지는 규칙과 skill에 맡긴다. 새 세션, subagent, 이미 있는 세션 모두 같다. 돌릴 검사, 쓸 도구, 커밋 방법, 돌려줄 형식이 여기에 들어간다. 새 세션을 만드는 지시는 사용자가 평소 입력하는 만큼 짧게 쓴다. subagent나 이미 있는 세션에 보내는 지시에는 경로, 이미 정한 것, 근거로 쓸 요구사항 같은 맥락만 필요한 만큼 더 적는다. 조사의 범위는 「조사는 결과물이 다룰 범위 전체를 묻는다」를 따른다.
+- 지시에는 무엇을 할지만 쓴다. 어떻게 할지, 무엇을 돌려줄지, 끝을 무엇으로 판단할지는 규칙과 skill에 맡긴다. 새 세션, subagent, 이미 있는 세션 모두 같다. 돌릴 검사, 쓸 도구, 커밋 방법, 돌려줄 형식이 여기에 들어간다. 새 세션을 만드는 지시는 사용자가 평소 입력하는 만큼 짧게 쓴다. subagent나 이미 있는 세션에 보내는 지시에는 경로, 사용자가 정한 것, 근거로 쓸 요구사항 같은 맥락만 필요한 만큼 더 적는다. 조사의 범위는 「조사는 결과물이 다룰 범위 전체를 묻는다」를 따른다.
 - 전역 규칙이나 skill과 겹치는 규칙 성격의 문장('~를 지켜라', '~ skill을 써라')을 지시에 붙이지 않는다. 브랜치처럼 맡은 쪽이 스스로 알 수 있는 정보도 넣지 않는다.
 - 지시에 용어의 정의를 지어 넣지 않는다. 용어는 사용자가 쓴 그대로, 또는 그 분야의 정의로 둔다.
 
