@@ -1,7 +1,7 @@
 {
   "name": "qef",
   "displayName": "QEF",
-  "description": "Quod erat faciendum: 상황마다 불러 쓰는 판단 기준 skill 묶음. 저장소 준비(repo), 타입(model), DB(db), 배치(layout), 코드(dev), 테스트(testing), 오래 걸리는 명령(command), 원인 찾기(investigate), 구조 바꾸기(refactor), git(git), 화면(ux, ui), 문서(doc), 일 맡기기(delegate), 규칙 쓰기(rules), 웹(web), TS/JS(js-ts), Python(python), LaTeX(latex), Sail(sail). compaction 뒤 원문 이어받기, 기본 agent 막기, git 명령 막기, 시작한 세션 떼기, 돌려받은 결함 원장, 빠진 skill·도구 알리기 hook과 범용 agent(general)도 함께 설치합니다.",
+  "description": "Quod erat faciendum: 상황마다 불러 쓰는 판단 기준 skill 묶음. 저장소 준비(repo), 타입(model), DB(db), 배치(layout), 코드(dev), 테스트(testing), 오래 걸리는 명령(command), 원인 찾기(investigate), 구조 바꾸기(refactor), git(git), 화면(ux, ui), 문서(doc), 일 맡기기(delegate), 규칙 쓰기(rules), 웹(web), TS/JS(js-ts), Python(python), LaTeX(latex), Sail(sail). compaction 뒤 원문 이어받기, 기본 agent 막기, git 명령 막기, 시작한 세션 떼기, 돌려받은 결함 원장, skill 호출 알림과 다시 싣기, 빠진 skill·도구 알리기 hook과 범용 agent(general)도 함께 설치합니다.",
   "author": {
     "name": "kms1212"
   },

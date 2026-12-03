@@ -7,9 +7,16 @@
       { "matcher": "compact", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/carryover.py" }] },
       { "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/require-check.py" }] }
     ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/skill-calls.py" }] }
+    ],
     "PreToolUse": [
       { "matcher": "Agent", "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/agent-gate.sh" }] },
-      { "matcher": "Bash|mcp__terminal__run_in_terminal", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/git-gate.py" }] }
+      { "matcher": "Bash|mcp__terminal__run_in_terminal", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/git-gate.py" }] },
+      { "matcher": "Skill", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/skill-calls.py" }] }
+    ],
+    "PostToolBatch": [
+      { "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/skill-calls.py" }] }
     ],
     "PostToolUse": [
       { "matcher": "mcp__ccd_session__start_session", "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/after-start-session.sh" }] },

@@ -14,11 +14,13 @@ skill 하나는 한 상황에서 쓰는 기준을 담습니다. 코드를 쓰기
 
 Claude Code는 skill 목록에서 각 skill의 이름과 description을 봅니다. 작업이 description에 적힌 상황에 이르면 그 skill을 불러 읽습니다. QEF의 description은 부를 상황을 한 문장으로만 적습니다.
 
+같은 skill을 다시 부르면, 마지막으로 실린 본문 뒤로 context가 10만 토큰 넘게 늘었거나 그 사이 compaction이 있었을 때만 본문 전체가 그 자리에 다시 실립니다. 그렇지 않으면 이미 불러왔다는 한 줄만 붙습니다. Claude Code는 본문이 같으면 다시 싣지 않으므로, QEF의 hook이 호출 인자에 불러온 시각을 넣어 본문을 다르게 만듭니다.
+
 [OpenSpec 포크](https://github.com/kms1212/OpenSpec)와 함께 쓰면, spec-driven schema가 QEF skill을 이름으로 부르도록 지시합니다. 설계 단계에서는 결정의 종류마다 skill을 부르고, 구현 단계에서는 작업 상황마다 skill을 부릅니다.
 
 ## hook과 agent
 
-QEF는 skill과 함께 hook 여섯과 agent 하나를 설치합니다. 다음 표에서 장치마다 언제 걸리고 무엇을 하는지 찾을 수 있습니다.
+QEF는 skill과 함께 hook 일곱과 agent 하나를 설치합니다. 다음 표에서 장치마다 언제 걸리고 무엇을 하는지 찾을 수 있습니다.
 
 | 장치 | 걸리는 때 | 하는 일 |
 |---|---|---|
@@ -27,6 +29,7 @@ QEF는 skill과 함께 hook 여섯과 agent 하나를 설치합니다. 다음 �
 | git 명령 막기 | `PreToolUse`(`Bash`, terminal 패널에 명령을 넣는 도구) | `qef:git`이 금지한 git 명령 가운데 글자만으로 가릴 수 있는 것을 막습니다. `git stash`(`list`, `show`는 허용), `git add -A`·`.`·`-u`, `git commit -a`, `--no-verify`, 경로 없는 `git reset`과 `--hard`, 작업 트리를 되돌리는 `checkout`·`restore`·`switch -f`, `git clean -f`, force push가 그것이고, 막은 이유와 대신 할 일을 돌려줍니다. `sh -c`, `&&`, subshell 안의 명령도 봅니다. |
 | 세션을 시작한 뒤 | `PostToolUse`(`mcp__ccd_session__start_session`) | 새로 시작한 세션의 결과를 이 세션이 이어받지 않으면, 곧바로 떼어 최상위 세션으로 두게 합니다. |
 | 돌려받은 결함 원장 | `PostToolUse`(`SubagentHandback`), `SubagentStop`, `Stop` | subagent가 맡은 범위 밖이라 고치지 않고 `DEFECT:` 줄로 돌려준 결함을 세션별 원장 `.qef/defects/<session_id>.md`에 옮깁니다. 원장에 닫히지 않은 항목이 있으면, 돌고 있는 background 작업이 없을 때 턴을 끝내지 못하게 합니다. 항목은 바로 아래 `- 근거:` 줄(고친 커밋, 결함이 아닌 근거, 사용자 결정을 남긴 위치)이 있어야 닫힙니다. |
+| skill 호출 | `UserPromptSubmit`, `PostToolBatch`, `PreToolUse`(`Skill`) | 턴을 열 때와 Skill 호출이 없는 도구 묶음 뒤마다, 이 턴에 부른 skill과 부르지 않고 이름을 댄 skill을 보여 주며 지금 할 일을 가리키는 skill을 부르라는 지시를 다시 넣습니다. 막지는 않습니다. skill을 다시 부를 때 마지막 본문 뒤로 context가 10만 토큰 넘게 늘었거나 compaction이 있었으면, 호출 인자에 불러온 시각을 넣어 본문 전체를 다시 싣게 합니다. 본문에서 인자를 쓰는 skill과 인자를 준 호출은 건드리지 않습니다. |
 | 빠진 skill·도구 알리기 | `SessionStart`(`compact` 제외) | QEF가 요구하는 것(`required.json`)과 프로젝트가 요구하는 것(`.qef/required.json`) 가운데 이 머신에 없는 skill을 사용자에게 알리고, 에이전트가 첫 답에서 알리고 설치를 요청하게 합니다. 설정 파일에서 찾지 못한 MCP 서버는 앱이 세션을 시작할 때 넘겼을 수 있어, 에이전트가 도구 목록에서 확인한 뒤 없는 것만 알리게 합니다. 서버 이름은 대소문자를 가리지 않습니다. 설치는 하지 않습니다. 목록 파일은 `skills`(이름, plugin skill은 `plugin:skill`)와 `mcpServers`(서버 이름) 두 배열입니다. |
 | `qef:general` | subagent로 부를 때 | 범용 subagent입니다. 일을 시작하기 전에 이 일을 직접 가리키는 다른 agent 정의가 있는지 보고, 있으면 그쪽으로 돌려보냅니다. |
 
