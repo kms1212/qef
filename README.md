@@ -1,6 +1,6 @@
 # QEF
 
-QEF(Quod erat faciendum)는 Claude Code 플러그인입니다. 에이전트가 코드, 문서, 화면을 다룰 때 따를 판단 기준을 상황별 skill로 묶었습니다.
+QEF(Quod erat faciendum)는 Claude Code와 Antigravity에서 함께 쓰는 플러그인입니다. 에이전트가 코드, 문서, 화면을 다룰 때 따를 판단 기준을 상황별 skill로 묶었습니다.
 
 ## 하는 일
 
@@ -85,6 +85,17 @@ claude plugin marketplace update qef
 ```bash
 claude plugin update qef@qef
 ```
+
+### Antigravity
+
+`antigravity/` 디렉터리가 Antigravity 네이티브 플러그인 진입점입니다(`skills/`, `scripts/`, `required.json`은 상대 심볼릭 링크로 공유합니다). 전역 플러그인 디렉터리에 링크하면 바로 로드됩니다.
+
+```bash
+mkdir -p ~/.gemini/config/plugins
+ln -s /path/to/qef/antigravity ~/.gemini/config/plugins/qef
+```
+
+Antigravity에서는 `git-gate`, `agent-gate`, `require-check`, `skill-calls`, `defect-ledger` 다섯 hook과 `general` subagent가 동작합니다. `carryover`(compaction 이벤트 없음)와 `after-start-session`(Claude Desktop 전용 도구)은 Claude Code에서만 동작합니다.
 
 ### OpenSpec 포크
 

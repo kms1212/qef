@@ -1,0 +1,10 @@
+{
+  "name": "qef",
+  "displayName": "QEF",
+  "version": "1.0.0",
+  "description": "Quod erat faciendum: 상황마다 불러 쓰는 판단 기준 skill 묶음과 hook·범용 subagent(general).",
+  "author": {
+    "name": "kms1212"
+  },
+  "repository": "https://github.com/kms1212/qef"
+}

@@ -223,6 +223,14 @@ def denial(command, depth=0):
 
 def main():
     data = json.load(sys.stdin)
+    if "hookEventName" in data:
+        command = ((data.get("toolCall") or {}).get("args") or {}).get("CommandLine") or ""
+        reason = denial(command)
+        if reason:
+            print(json.dumps({"decision": "deny", "reason": f"{reason} {ESCAPE}"}, ensure_ascii=False))
+        else:
+            print(json.dumps({"decision": "allow"}))
+        return
     reason = denial((data.get("tool_input") or {}).get("command") or "")
     if reason:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",

@@ -1,0 +1,64 @@
+{
+  "qef-require-check": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/require-check.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "qef-git-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/git-gate.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "qef-agent-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "invoke_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/agent-gate.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "qef-skill-calls": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/skill-calls.py",
+        "timeout": 10
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/skill-calls.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "qef-defect-ledger": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/defect-ledger.py",
+        "timeout": 10
+      }
+    ]
+  }
+}
