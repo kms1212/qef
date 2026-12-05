@@ -16,7 +16,7 @@ description: 규칙, skill, 에이전트 지시문, 메모리를 쓰거나 고�
 **규칙**
 - 지적을 받아 규칙을 바꾸려 하면 이 차례로 확인한 뒤에만 더한다.
   1. 지적이 맞고 무엇을 가리키는지
-  2. 규칙으로 만들 필요가 있는지. 모델이 이미 아는 일반적인 좋은 습관이면 더하지 않는다
+  2. 규칙으로 만들 필요가 있는지. 시키지 않아도 모델이 지키는 습관이면 더하지 않는다. 모델이 아는 습관이라도 실제 작업에서 지키지 않아 사용자가 고쳐 준 것은 여기에 들지 않는다
   3. 이미 있는 규칙을 어긴 것인지. 그렇다면 규칙을 더하지 않고, 지키지 못한 원인(규칙의 자리, 문구, 구조)을 고친다
   4. 다른 규칙과 맞는지
 - 에이전트의 잘못된 행동은 규칙, 지시, 구조 가운데 무엇인가가 잘못됐다는 신호로 보고 그 원인을 찾아 고친다. '앞으로 주의한다'는 문장을 더하지 않는다.
@@ -27,7 +27,7 @@ description: 규칙, skill, 에이전트 지시문, 메모리를 쓰거나 고�
 **확인할 것**
 - [ ] 더한 규칙마다 위 네 가지에 답한 근거가 있다.
 
-근거: Claude Code, 「Best practices」("every line in it takes a little of Claude's attention on every task, whether it's relevant or not", "If something has to happen every time, make it a hook, a deny rule, or a managed setting") (https://code.claude.com/docs/en/best-practices). Anthropic, 「Prompting Claude Opus 5」 「Task scope and over-verification」("instructions like these cause over-verification on Claude Opus 5") (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5).
+근거: Claude Code, 「Best practices」("every line in it takes a little of Claude's attention on every task, whether it's relevant or not", "If something has to happen every time, make it a hook, a deny rule, or a managed setting", "Anything you've had to correct twice already") (https://code.claude.com/docs/en/best-practices). Anthropic, 「Prompting Claude Opus 5」 「Task scope and over-verification」("instructions like these cause over-verification on Claude Opus 5") (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5).
 
 ## 규칙은 수명과 범위에 맞는 자리에 둔다
 
