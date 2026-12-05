@@ -16,7 +16,7 @@ Claude Code는 skill 목록에서 각 skill의 이름과 description을 봅니�
 
 ## hook과 agent
 
-QEF는 skill과 함께 hook 일곱과 agent 하나를 설치합니다. 다음 표에서 장치마다 언제 걸리고 무엇을 하는지 찾을 수 있습니다.
+QEF는 skill과 함께 hook 여섯과 agent 하나를 설치합니다. 다음 표에서 장치마다 언제 걸리고 무엇을 하는지 찾을 수 있습니다.
 
 | 장치 | 걸리는 때 | 하는 일 |
 |---|---|---|
@@ -24,8 +24,7 @@ QEF는 skill과 함께 hook 일곱과 agent 하나를 설치합니다. 다음 �
 | 기본 agent 막기 | `PreToolUse`(`Agent`) | Claude Code의 기본 agent(`general-purpose`, `Explore`, `Plan`, `claude`)를 막습니다. 일을 직접 가리키는 agent를 고르고, 맞는 것이 없으면 `qef:general`을 쓰게 합니다. |
 | git 명령 막기 | `PreToolUse`(`Bash`, terminal 패널에 명령을 넣는 도구) | `qef:git`이 금지한 git 명령 가운데 글자만으로 가릴 수 있는 것을 막습니다. `git stash`(`list`, `show`는 허용), `git add -A`·`.`·`-u`, `git commit -a`, `--no-verify`, 경로 없는 `git reset`과 `--hard`, 작업 트리를 되돌리는 `checkout`·`restore`·`switch -f`, `git clean -f`, force push가 그것이고, 막은 이유와 대신 할 일을 돌려줍니다. `sh -c`, `&&`, subshell 안의 명령도 봅니다. |
 | 세션을 시작한 뒤 | `PostToolUse`(`mcp__ccd_session__start_session`) | 새로 시작한 세션의 결과를 이 세션이 이어받지 않으면, 곧바로 떼어 최상위 세션으로 두게 합니다. |
-| 돌려받은 결함 원장 | `PostToolUse`(`SubagentHandback`), `SubagentStop`, `Stop` | subagent가 맡은 범위 밖이라 고치지 않고 `DEFECT:` 줄로 돌려준 결함을 세션별 원장 `.qef/defects/<session_id>.md`에 옮깁니다. 원장에 닫히지 않은 항목이 있으면, 돌고 있는 background 작업이 없을 때 턴을 끝내지 못하게 합니다. 항목은 바로 아래 `- 근거:` 줄(고친 커밋, 결함이 아닌 근거, 사용자 결정을 남긴 위치)이 있어야 닫힙니다. |
-| skill 호출 | `UserPromptSubmit`, `PostToolBatch` | 턴을 열 때와 Skill 호출이 없는 도구 묶음 뒤마다, 이 턴에 부른 skill과 부르지 않고 이름을 댄 skill을 보여 주며 지금 할 일을 가리키는 skill을 부르라는 지시를 다시 넣습니다. 막지는 않습니다. skill을 다른 도구와 같은 묶음에서 부르면 따로 부르라고 알립니다. |
+| 턴 끝 판정 | `Stop` | 그 턴에 Edit·Write로 고친 파일이 있으면 턴을 한 번 이어 가게 합니다. 파일 종류마다 맞는 skill을 고르고(`.py`는 `qef:dev`·`qef:model`·`qef:layout`·`qef:python`, `.tex`는 `qef:latex`·`qef:doc`, 규칙 파일은 `qef:rules` 등), 그 skill 파일 목록과 이 턴의 diff를 판정 묶음 `.qef/review/<session_id>-<턴>.md`에 씁니다. 에이전트는 그 묶음 경로만 준 `qef:general` subagent에게 판정을 받아 어긋난 곳을 고치고, 고치지 못한 것은 답에 적습니다. 그 subagent를 부른 뒤에는 턴을 끝낼 수 있습니다. 임시 폴더와 `.qef/`의 파일, Bash로 고친 파일은 보지 않습니다. |
 | 빠진 skill·도구 알리기 | `SessionStart`(`compact` 제외) | QEF가 요구하는 것(`required.json`)과 프로젝트가 요구하는 것(`.qef/required.json`) 가운데 이 머신에 없는 skill을 사용자에게 알리고, 에이전트가 첫 답에서 알리고 설치를 요청하게 합니다. 설정 파일에서 찾지 못한 MCP 서버는 앱이 세션을 시작할 때 넘겼을 수 있어, 에이전트가 도구 목록에서 확인한 뒤 없는 것만 알리게 합니다. 서버 이름은 대소문자를 가리지 않습니다. 설치는 하지 않습니다. 목록 파일은 `skills`(이름, plugin skill은 `plugin:skill`)와 `mcpServers`(서버 이름) 두 배열입니다. |
 | `qef:general` | subagent로 부를 때 | 범용 subagent입니다. 일을 시작하기 전에 이 일을 직접 가리키는 다른 agent 정의가 있는지 보고, 있으면 그쪽으로 돌려보냅니다. |
 
@@ -91,7 +90,7 @@ mkdir -p ~/.gemini/config/plugins
 ln -s /path/to/qef/antigravity ~/.gemini/config/plugins/qef
 ```
 
-Antigravity에서는 `git-gate`, `agent-gate`, `require-check`, `skill-calls`, `defect-ledger` 다섯 hook과 `general` subagent가 동작합니다. `carryover`(compaction 이벤트 없음)와 `after-start-session`(Claude Desktop 전용 도구)은 Claude Code에서만 동작합니다.
+Antigravity에서는 `git-gate`, `agent-gate`, `require-check` 세 hook과 `general` subagent가 동작합니다. `carryover`(compaction 이벤트 없음), `after-start-session`(Claude Desktop 전용 도구), `turn-review`(Claude Code transcript를 읽음)는 Claude Code에서만 동작합니다.
 
 ## 함께 쓰는 도구
 

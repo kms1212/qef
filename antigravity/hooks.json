@@ -35,30 +35,5 @@
         ]
       }
     ]
-  },
-  "qef-skill-calls": {
-    "PreInvocation": [
-      {
-        "type": "command",
-        "command": "python3 ./scripts/skill-calls.py",
-        "timeout": 10
-      }
-    ],
-    "PostInvocation": [
-      {
-        "type": "command",
-        "command": "python3 ./scripts/skill-calls.py",
-        "timeout": 10
-      }
-    ]
-  },
-  "qef-defect-ledger": {
-    "Stop": [
-      {
-        "type": "command",
-        "command": "python3 ./scripts/defect-ledger.py",
-        "timeout": 10
-      }
-    ]
   }
 }
