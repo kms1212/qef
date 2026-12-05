@@ -12,8 +12,7 @@
     ],
     "PreToolUse": [
       { "matcher": "Agent", "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/agent-gate.sh" }] },
-      { "matcher": "Bash|mcp__terminal__run_in_terminal", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/git-gate.py" }] },
-      { "matcher": "Skill", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/skill-calls.py" }] }
+      { "matcher": "Bash|mcp__terminal__run_in_terminal", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/git-gate.py" }] }
     ],
     "PostToolBatch": [
       { "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/scripts/skill-calls.py" }] }
