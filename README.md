@@ -14,8 +14,6 @@ skill 하나는 한 상황에서 쓰는 기준을 담습니다. 코드를 쓰기
 
 Claude Code는 skill 목록에서 각 skill의 이름과 description을 봅니다. 작업이 description에 적힌 상황에 이르면 그 skill을 불러 읽습니다. QEF의 description은 부를 상황을 한 문장으로만 적습니다.
 
-[OpenSpec 포크](https://github.com/kms1212/OpenSpec)와 함께 쓰면, spec-driven schema가 QEF skill을 이름으로 부르도록 지시합니다. 설계 단계에서는 결정의 종류마다 skill을 부르고, 구현 단계에서는 작업 상황마다 skill을 부릅니다.
-
 ## hook과 agent
 
 QEF는 skill과 함께 hook 일곱과 agent 하나를 설치합니다. 다음 표에서 장치마다 언제 걸리고 무엇을 하는지 찾을 수 있습니다.
@@ -39,7 +37,7 @@ compaction 요약은 원문을 잃고, 요약에 남은 내용을 기록으로 �
 
 | skill | 부르는 때 | 담는 것 |
 |---|---|---|
-| `qef:dev` | 코드를 읽거나 쓰기 전 | 구조 판단의 기준, 요청하지 않은 것을 만들기 전의 허가, 재사용과 의존, 중복과 노출, 보안(OWASP Top 10), OpenSpec change 안에서 하는 일, 코드를 바꾼 뒤의 보고 |
+| `qef:dev` | 코드를 읽거나 쓰기 전 | 구조 판단의 기준, 요청하지 않은 것을 만들기 전의 허가, 재사용과 의존, 중복과 노출, 보안(OWASP Top 10), 코드를 바꾼 뒤의 보고 |
 | `qef:model` | 타입, 클래스, enum, DB 필드를 만들거나 바꾸기 전, 값을 클래스·값·데이터 중 어디에 둘지 정하기 전 | 개념과 타입 관계, 값을 데이터와 코드 중 어디에 둘지, 업무에서 가져오는 관계 |
 | `qef:db` | 테이블, 컬럼, 관계, 인덱스를 정하거나 바꾸기 전, DB를 읽고 쓰는 코드를 쓰기 전 | 업무 관계와 기록용 참조 가르기, 역할로 짓는 관계 이름, schema를 개념별로 묶고 같은 순서로 쓰기, 조회 방식, ORM relation 선언 |
 | `qef:layout` | 파일, 모듈, 디렉터리를 만들거나 옮기기 전, 의존 방향이나 데이터 흐름이나 내비게이션 경로를 바꾸기 전 | 저장소에 넣을지부터 정하기, 경계와 배치를 나누는 기준, 의존 규칙을 검사로 두는 방법 |
@@ -58,7 +56,7 @@ compaction 요약은 원문을 잃고, 요약에 남은 내용을 기록으로 �
 | `qef:latex` | `.tex`, `.sty`, `.cls` 파일을 다루거나 LaTeX 문서를 빌드하기 전 | 빌드, 찾기와 바꾸기, 검사, PDF 결과 비교, 표와 다이어그램 그리기 |
 | `qef:sail` | `.sail`, `.sail_project` 파일을 다루거나 Sail 모델을 검사·생성하기 전 | 실행, grep으로 찾기, 타입 검사와 property 검사, 포맷, 문서 백엔드 |
 | `qef:git` | 커밋, 스테이징, branch·worktree 만들기와 정리, merge·rebase, push, CI 실행을 하기 전 | 논리적 변경마다 나누는 커밋, 고치는 커밋을 먼저 내기, 파일 이름으로 하는 스테이징과 저장소에 넣을 파일 표, 커밋 메시지, 되살릴 수 없는 것을 버리지 않기, harness가 아는 worktree, push 전 로컬 검사와 합친 결과 확인 |
-| `qef:repo` | 새 저장소를 만들 때 | git, 무시할 파일, OpenSpec 초기화, 언어별 준비 |
+| `qef:repo` | 새 저장소를 만들 때 | git, 무시할 파일, 언어별 준비 |
 
 ## 설치
 
@@ -95,37 +93,12 @@ ln -s /path/to/qef/antigravity ~/.gemini/config/plugins/qef
 
 Antigravity에서는 `git-gate`, `agent-gate`, `require-check`, `skill-calls`, `defect-ledger` 다섯 hook과 `general` subagent가 동작합니다. `carryover`(compaction 이벤트 없음)와 `after-start-session`(Claude Desktop 전용 도구)은 Claude Code에서만 동작합니다.
 
-### OpenSpec 포크
-
-qef를 부르는 작업 절차는 OpenSpec 포크의 spec-driven schema에 있습니다. 포크는 npm에 따로 올라가 있지 않고 패키지 이름도 upstream과 같은 `@fission-ai/openspec`입니다. 그래서 npm에서 설치하면 qef를 부르지 않는 upstream schema가 깔립니다. 포크를 내려받아 빌드한 뒤 전역으로 설치합니다.
-
-```bash
-git clone https://github.com/kms1212/OpenSpec.git && cd OpenSpec
-```
-
-```bash
-pnpm install && pnpm build && npm install -g .
-```
-
-설치된 schema가 포크인지는 아래 명령의 결과가 0보다 큰지로 확인합니다. 0이면 upstream이 깔린 것입니다.
-
-```bash
-grep -c 'qef:' "$(npm root -g)/@fission-ai/openspec/schemas/spec-driven/schema.yaml"
-```
-
-upstream의 변경을 받을 때는 포크 폴더에서 upstream을 머지하고 다시 빌드합니다. upstream 원격이 없으면 먼저 `git remote add upstream https://github.com/Fission-AI/OpenSpec.git`으로 더합니다.
-
-```bash
-git fetch upstream && git merge upstream/main && pnpm build
-```
-
 ## 함께 쓰는 도구
 
 QEF skill은 다른 skill과 플러그인을 가리킵니다. 없어도 QEF는 설치되지만, 그 도구를 가리키는 규칙은 지킬 수 없습니다.
 
 | 도구 | 가리키는 skill | 쓰는 곳 |
 |---|---|---|
-| [OpenSpec 포크](https://github.com/kms1212/OpenSpec) | 전체 | 작업 절차. 설계와 구현 단계에서 QEF skill을 부릅니다 |
 | `ste80-humanizer` | `qef:doc` | 영어 산문 다듬기 |
 | `korean-humanizer` | `qef:doc`, `qef:ux` | 한국어 산문과 화면 문구 다듬기 |
 | `design:ux-copy` | `qef:ux` | 화면 문구 쓰기와 리뷰 |
